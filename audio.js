@@ -47,6 +47,7 @@
       videoId,
       playerVars: {
         autoplay: 0,
+        start: 40,
         controls: 0,
         loop: 1,
         playlist: videoId,
