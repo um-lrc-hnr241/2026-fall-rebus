@@ -942,6 +942,18 @@ video {
   font-size: clamp(2.2rem, 5vw, 3.5rem);
 }
 
+.court-dialog-topic {
+  margin: 0.5rem 0 0;
+  color: var(--court-wine);
+  font-weight: 700;
+}
+
+.court-dialog-speech {
+  min-height: 1.7em;
+  margin: 0.6rem 0 0;
+  color: var(--court-charcoal);
+}
+
 .court-dialog .eyebrow {
   margin-bottom: 0.4rem;
 }
@@ -1229,7 +1241,12 @@ body.court-page {
 
 /* Arrange all six hosts as a stationary courtly crowd. */
 .court-page .courtier {
-  transform: none;
+  transform: translateX(-50%);
+}
+
+.court-page .courtier:hover,
+.court-page .courtier:focus-visible {
+  transform: translateX(-50%) translateY(-0.4rem);
 }
 
 .court-page .courtier-lilly { left: 8%; right: auto; bottom: 13%; }
