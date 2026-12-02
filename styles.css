@@ -1027,3 +1027,204 @@ video {
   }
 }
 
+/* Full-page court experience */
+html:has(.court-page) {
+  height: 100%;
+  overflow: hidden;
+}
+
+body.court-page {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.court-page .site-header {
+  width: min(100% - 2.5rem, var(--max-width));
+  flex: 0 0 auto;
+}
+
+.court-page main {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin: 0;
+}
+
+.court-page .court-intro,
+.court-page .court-directory,
+.court-page .site-footer {
+  display: none;
+}
+
+.court-page .court-scene {
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  border-width: 0.35rem;
+}
+
+.court-page .court-scene::after {
+  height: 42%;
+}
+
+.court-page .courtier {
+  bottom: 11%;
+  min-width: 7rem;
+  padding: 0.35rem;
+}
+
+.court-page .courtier-lilly { left: 73%; }
+.court-page .courtier-catherine { right: 72%; }
+.court-page .courtier-faizan { left: 10%; bottom: 16%; }
+.court-page .courtier-theadora { left: 28%; bottom: 8%; }
+.court-page .courtier-danielle { right: 28%; bottom: 8%; }
+.court-page .courtier-maya { right: 10%; bottom: 16%; }
+
+.court-page .courtier-portrait {
+  display: grid;
+  width: 5.6rem;
+  height: 9.5rem;
+  place-items: center;
+  border: 0.25rem double #d0a75e;
+  border-radius: 48% 48% 0.25rem 0.25rem;
+  color: #fff8e9;
+  background: linear-gradient(180deg, #f0d1a0 0 24%, #672b39 25% 100%);
+  font: 700 2.6rem var(--serif);
+  text-shadow: 0 1px 3px #211d1b;
+  box-shadow: 0 0 1rem rgb(255 220 143 / 28%);
+}
+
+.court-page .courtier-portrait-theadora { background: linear-gradient(180deg, #f0d1a0 0 24%, #5a482b 25% 100%); }
+.court-page .courtier-portrait-danielle { background: linear-gradient(180deg, #f0d1a0 0 24%, #33474b 25% 100%); }
+.court-page .courtier-portrait-maya { background: linear-gradient(180deg, #f0d1a0 0 24%, #4b365e 25% 100%); }
+
+.court-page .courtier.is-dimmed {
+  opacity: 0.28;
+}
+
+.court-page .courtier.is-selected {
+  z-index: 2;
+  border-color: #f0cf7e;
+  background: rgb(72 27 40 / 95%);
+}
+
+.court-host-directory {
+  position: absolute;
+  z-index: 3;
+  top: 1rem;
+  left: 1rem;
+  max-width: min(22rem, calc(100% - 2rem));
+  color: #fff8e9;
+  background: rgb(36 19 25 / 92%);
+  font-size: 0.85rem;
+}
+
+.court-host-directory summary {
+  min-height: 2.75rem;
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+  font-family: var(--mono);
+}
+
+.court-host-directory summary:focus-visible,
+.court-host-directory a:focus-visible {
+  outline: 3px solid #fff2c9;
+  outline-offset: 3px;
+}
+
+.court-host-directory ul {
+  max-height: min(55vh, 24rem);
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.25rem 1rem 0.75rem 2rem;
+}
+
+.court-host-directory a {
+  color: #fff8e9;
+}
+
+.court-page .court-dialog {
+  overflow-y: auto;
+}
+
+@media (max-width: 48rem) {
+  .court-page .site-header {
+    width: calc(100% - 1.5rem);
+    padding: 0.6rem 0;
+    gap: 0.35rem 1rem;
+  }
+
+  .court-page .site-header nav ul {
+    gap: 0.2rem 0.8rem;
+  }
+
+  .court-page .courtier svg {
+    width: 4.5rem;
+    height: 7.8rem;
+  }
+
+  .court-page .courtier-portrait {
+    width: 4.5rem;
+    height: 7.8rem;
+  }
+
+  .court-page .courtier-lilly { left: 72%; }
+  .court-page .courtier-catherine { right: 71%; }
+  .court-page .courtier-faizan { left: 3%; bottom: 18%; }
+  .court-page .courtier-theadora { left: 21%; bottom: 7%; }
+  .court-page .courtier-danielle { right: 21%; bottom: 7%; }
+  .court-page .courtier-maya { right: 3%; bottom: 18%; }
+}
+
+@media (max-width: 34rem) {
+  .court-page .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .court-page .site-header nav ul {
+    gap: 0.15rem 0.55rem;
+  }
+
+  .court-page .site-header nav a {
+    font-size: 0.65rem;
+  }
+
+  .court-page .courtier {
+    min-width: 4.5rem;
+    font-size: 0.85rem;
+  }
+
+  .court-page .courtier svg,
+  .court-page .courtier-portrait {
+    width: 3.5rem;
+    height: 6.2rem;
+  }
+
+  .court-page .courtier-lilly { left: 72%; }
+  .court-page .courtier-catherine { right: 70%; }
+  .court-page .courtier-faizan { left: 0; bottom: 19%; }
+  .court-page .courtier-theadora { left: 17%; bottom: 7%; }
+  .court-page .courtier-danielle { right: 17%; bottom: 7%; }
+  .court-page .courtier-maya { right: 0; bottom: 19%; }
+
+  .court-host-directory {
+    top: 0.5rem;
+    left: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .court-page .courtier {
+    transition: none;
+  }
+}
+
+
