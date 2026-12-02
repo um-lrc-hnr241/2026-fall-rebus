@@ -33,7 +33,7 @@
       <div class="court-mirror court-mirror-left" aria-hidden="true"></div>
       <div class="court-mirror court-mirror-right" aria-hidden="true"></div>
       <div class="court-chandelier" aria-hidden="true"></div>
-      <button class="courtier courtier-lilly" type="button" data-courtier="lilly" aria-haspopup="dialog">
+      <button class="courtier courtier-lilly" type="button" data-courtier="lilly" aria-haspopup="dialog" aria-pressed="false">
         <svg viewBox="0 0 100 180" aria-hidden="true" focusable="false">
           <path d="M50 16c-19 0-26 17-22 34l-8 12 10 4c2 18 9 28 20 28s18-10 20-28l10-4-8-12c4-17-3-34-22-34z" fill="#f0d1a0" stroke="#7e542b" stroke-width="3"/>
           <path d="M27 31c-6-23 11-31 24-31s30 8 24 31l-8-8-7 5-10-9-13 11-9-5z" fill="#4b2230" stroke="#d0a75e" stroke-width="3"/>
@@ -87,7 +87,10 @@
     <dialog class="court-dialog" aria-labelledby="dialog-name">
       <p class="eyebrow">A conversation at court</p>
       <h2 id="dialog-name"></h2>
+      <p class="court-dialog-topic" id="dialog-topic"></p>
+      <p class="court-dialog-speech" id="dialog-speech" aria-live="polite"></p>
       <div class="court-dialog-actions">
+        <button type="button" data-action="speak">Speak</button>
         <a data-action="builds" href="people.html">Read My Builds</a>
         <a data-action="journal" href="#" target="_blank" rel="noopener noreferrer">Open My Journal</a>
       </div>
