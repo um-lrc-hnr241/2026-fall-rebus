@@ -116,6 +116,7 @@ const sideList = make("ul", "host-side-list");
 const content = make("div", "host-content");
 
 function writingInfo(host, key, filename) {
+  if (key === "build-7") return `Build 7 is not available yet for ${host.name}.`;
   return `Writing unavailable: no Google Docs URL or document text was supplied for ${host.name}'s ${key}.`;
 }
 
