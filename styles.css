@@ -1239,6 +1239,63 @@ body.court-page {
   }
 }
 
+.prototype-menu {
+  position: relative;
+}
+
+.prototype-menu summary {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.prototype-menu summary:focus-visible,
+.prototype-menu a:focus-visible {
+  outline: 3px solid var(--wine);
+  outline-offset: 3px;
+}
+
+.site-header .prototype-menu details > ul {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  right: 0;
+  display: none;
+  width: max-content;
+  min-width: 13rem;
+  max-width: min(19rem, calc(100vw - 2.5rem));
+  padding: 0.5rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-light);
+  box-shadow: 0 0.5rem 1.5rem rgb(33 29 27 / 18%);
+}
+
+.site-header .prototype-menu details[open] > ul {
+  display: block;
+}
+
+.site-header .prototype-menu details > ul li {
+  display: block;
+}
+
+.site-header .prototype-menu details > ul a {
+  display: block;
+  padding: 0.55rem 0.65rem;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.site-header .prototype-menu details > ul a:hover {
+  color: var(--wine);
+  background: var(--paper);
+}
+
 /* Arrange all six hosts as a stationary courtly crowd. */
 .court-page .courtier {
   transform: translateX(-50%);
