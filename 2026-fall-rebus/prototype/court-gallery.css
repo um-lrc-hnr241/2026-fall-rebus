@@ -41,3 +41,61 @@
 @media(prefers-reduced-motion:reduce) {
  .court-tableau>img,.court-hotspot::after {transition:none}
 }
+
+/* December 5 revision: natural, crowded Versailles scene rather than a six-person lineup.
+   Preserve the entire image; selectable guests have irregular, individually placed hit areas. */
+.court-panorama-scroll { width:min(100%,1400px); margin:0 auto; }
+.court-tableau { width:min(100%,118svh); max-height:none; }
+.court-tableau[hidden] { display:none!important; }
+.court-gallery-caption { margin:.55rem auto 0; max-width:48rem; }
+.court-swipe-hint {display:none}
+.court-hotspot { top:auto; height:auto; width:auto; border:0; border-radius:44% 44% .8rem .8rem; }
+.court-hotspot::before {
+ position:absolute; top:14%; left:50%; transform:translateX(-50%);
+ content:"";width:10px;height:10px;border-radius:50%;
+ background:#ffdf9a; box-shadow:0 0 0 2px rgba(85,48,34,.45),0 0 11px 5px rgba(255,223,154,.42);
+ opacity:.78;transition:opacity .2s ease,transform .2s ease;
+}
+.court-hotspot:hover::before,.court-hotspot:focus-visible::before {opacity:1; transform:translateX(-50%) scale(1.4)}
+.court-hotspot::after {
+ border:1px solid rgba(246,210,132,.86);
+ background:linear-gradient(180deg,transparent 12%,rgba(246,210,132,.13) 70%,transparent);
+ box-shadow:0 0 2rem rgba(249,214,132,.2);
+}
+.court-hotspot span {
+ top:auto;bottom:7%;border-color:#d5b16d;
+ padding:.3rem .65rem;font-size:clamp(.77rem,1.3vw,1.08rem);
+ opacity:0;transition:opacity .2s ease;
+}
+.court-hotspot:hover span,.court-hotspot:focus-visible span {opacity:1}
+.court-hotspot[data-host="theadora"] {left:1.5%;top:44%;width:18.5%;height:54%}
+.court-hotspot[data-host="faizan"] {left:17%;top:29%;width:13%;height:64%}
+.court-hotspot[data-host="lilly"] {left:30%;top:32%;width:20%;height:66%}
+.court-hotspot[data-host="catherine"] {left:51%;top:31%;width:15%;height:63%}
+.court-hotspot[data-host="danielle"] {left:64%;top:31%;width:19%;height:65%}
+.court-hotspot[data-host="maya"] {left:82.5%;top:28%;width:17%;height:70%}
+@media (max-width:700px){
+ .court-panorama-scroll {
+   width:100%;display:block;overflow-x:auto;overflow-y:hidden;
+   scrollbar-color:#d4b471 #28171c;scrollbar-width:thin;
+   overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+ }
+ .court-tableau {display:block!important;width:890px;max-width:none;min-width:890px;aspect-ratio:1672 / 941;margin:0;}
+ .court-tableau[hidden]{display:none!important}
+ .court-swipe-hint {display:inline}
+ .hosts-stage.art-ready .host-grid {display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;margin:1rem auto 0;}
+ .hosts-stage.art-ready .host-grid .host-figure {display:none}
+ .hosts-stage.art-ready .host-grid .host-card {
+   min-height:2.65rem;padding:.5rem .75rem;
+   border:1px solid rgba(240,207,126,.64)!important;
+   background:rgba(36,20,29,.85)!important;
+   transform:none!important;opacity:1!important;
+ }
+ .hosts-stage.art-ready .host-grid .host-name {margin:0;font:.85rem system-ui,sans-serif;}
+ .court-hotspot span {font-size:.86rem}
+ .court-hotspot::before {width:8px;height:8px}
+ .hosts-stage .hosts-intro {margin-bottom:.5rem}
+}
+@media(prefers-reduced-motion:reduce) {
+ .court-hotspot::before,.court-hotspot span {transition:none}
+}
