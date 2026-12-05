@@ -4,7 +4,7 @@
 .court-gallery-tools { display:flex; align-items:center; justify-content:center; gap:.7rem; margin:.5rem auto .8rem; }
 .court-mode-toggle { border:1px solid #dfbf80; background:rgba(36,20,29,.8); color:#fff4d7; padding:.5rem 1.2rem; font:600 .78rem system-ui,sans-serif; cursor:pointer; }
 .court-mode-toggle:hover,.court-mode-toggle:focus-visible { background:#6b3640; outline-offset:3px; }
-.court-tableau { position:relative; width:min(100%,120svh); max-height:none; margin:0 auto; aspect-ratio:1672 / 941; overflow:hidden; border:1px solid rgba(230,197,126,.7); box-shadow:0 1.25rem 4rem #130b0caa, inset 0 0 0 2px #ae8247; isolation:isolate; background:#2b1c21; }
+.court-tableau { position:relative; width:min(100%,108svh); max-height:none; margin:0 auto; aspect-ratio:1672 / 941; overflow:hidden; border:1px solid rgba(230,197,126,.7); box-shadow:0 1.25rem 4rem #130b0caa, inset 0 0 0 2px #ae8247; isolation:isolate; background:#2b1c21; }
 .court-tableau[hidden] {display:none}
 .court-tableau>img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:fill; transition:filter .55s ease, transform .55s ease; }
 .court-tableau::after {position:absolute;inset:0;pointer-events:none;content:"";z-index:0;background:linear-gradient(180deg,rgba(20,13,17,.46),transparent 26%,transparent 75%,rgba(20,13,17,.22));}
@@ -13,12 +13,12 @@
 .court-hotspot:hover::after,.court-hotspot:focus-visible::after {opacity:1}
 .court-hotspot:focus-visible {outline:3px solid #ffe4a1; outline-offset:3px;}
 .court-hotspot span {position:absolute;left:50%;top:-13%;transform:translateX(-50%);white-space:nowrap;padding:.15rem .55rem;border:1px solid #d6b377aa;background:#25161dcc;text-shadow:0 2px 5px #100c0e;font:600 clamp(.75rem,1.7vw,1.2rem) Georgia,serif;}
-.court-hotspot[data-host="theadora"] {left:2%}
-.court-hotspot[data-host="faizan"] {left:18%}
-.court-hotspot[data-host="lilly"] {left:33.5%}
-.court-hotspot[data-host="catherine"] {left:50%}
-.court-hotspot[data-host="danielle"] {left:66%}
-.court-hotspot[data-host="maya"] {left:82%}
+.court-hotspot[data-host="theadora"] {left:3%}
+.court-hotspot[data-host="faizan"] {left:17%}
+.court-hotspot[data-host="lilly"] {left:31%}
+.court-hotspot[data-host="catherine"] {left:48%}
+.court-hotspot[data-host="danielle"] {left:64%}
+.court-hotspot[data-host="maya"] {left:81%}
 .hosts-stage.art-ready .host-grid {display:none}
 .court-tableau[data-mode="delos"]>img {filter:saturate(.52) hue-rotate(161deg) contrast(1.06) brightness(.9);}
 .court-tableau[data-mode="delos"]::after {background:linear-gradient(90deg,rgba(6,30,39,.38),transparent 40%,rgba(6,30,39,.3)),repeating-linear-gradient(0deg,transparent 0 29px,rgba(153,231,240,.11) 30px);}
