@@ -34,6 +34,7 @@
   const journalButton = dialog.querySelector("[data-profile-journal-button]");
   const documentBox = dialog.querySelector("[data-profile-document]");
   const source = dialog.querySelector("[data-profile-source]");
+  const archiveLink = dialog.querySelector("[data-profile-archive]");
   let activeProfile;
   function showWriting(kind) {
     if (!activeProfile) return;
@@ -45,7 +46,7 @@
     if (url) {
       const frame = document.createElement("iframe");
       frame.className = "profile-iframe";
-      frame.src = url.replace(/\/edit(?:\\?.*)?(?:#.*)?$/, "/preview");
+      frame.src = url.replace(/\/edit(?:\?.*)?(?:#.*)?$/, "/preview");
       frame.title = `${activeProfile.name} ${isJournal ? "Personal Journal" : "Build 7"} document preview`;
       frame.loading = "lazy";
       frame.referrerPolicy = "no-referrer";
@@ -55,7 +56,7 @@
     } else {
       const message = document.createElement("p");
       message.className = "profile-placeholder";
-      message.textContent = isJournal ? "No Personal Journal document was supplied for this host." : `Build 7 is not available yet for ${activeProfile.name}.`;
+      message.textContent = isJournal ? "No Personal Journal document was supplied for this host." : `Build 7 has not been uploaded yet for ${activeProfile.name}.`;
       documentBox.append(message);
       source.hidden = true;
       source.removeAttribute("href");
@@ -68,6 +69,7 @@
       activeProfile = profiles[button.dataset.host];
       if (!activeProfile) return;
       name.textContent = activeProfile.name;
+      archiveLink.href = "../../people.html#" + button.dataset.host;
       details.textContent = `Majoring in ${activeProfile.major}, class of 2030 · ${activeProfile.role}`;
       quote.textContent = activeProfile.quote;
       showWriting("build");
