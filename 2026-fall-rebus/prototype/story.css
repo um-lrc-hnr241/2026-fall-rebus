@@ -89,10 +89,9 @@
 /* Round 2 review: page framing, arrows, centered navigation, and dialog layout. */
 .story::before{display:none}
 .story-nav{
-  position:absolute;top:.85rem;left:50%;right:auto;inset:auto;
-  transform:translateX(-50%);width:max-content;
-  max-width:calc(100% - 21rem);
-  z-index:7;justify-content:center;padding:0;
+  position:absolute;inset:.85rem 0 auto;
+  transform:none;width:100%;max-width:none;
+  z-index:7;justify-content:center;padding:0 9rem;
 }
 .story-nav ul{justify-content:center}
 .story-nav a{
@@ -101,7 +100,7 @@
 }
 .story-nav a:hover{background:rgba(97,49,56,.92);box-shadow:0 0 1.1rem rgba(246,211,141,.28)}
 .story-nav .audio-toggle{
-  position:fixed;top:1rem;right:1rem;
+  position:absolute;top:0;right:1rem;
   z-index:12
 }
 .story-return-site{top:1rem;left:1rem}
@@ -148,14 +147,13 @@
 .profile-source{text-align:right;font-style:italic}
 .profile-source a{font-size:.85rem}
 @media(max-width:1050px){
- .story-nav{top:3.8rem;max-width:calc(100% - 2rem)}
- .story-nav .audio-toggle{position:fixed;top:.65rem;right:.65rem}
+ .story-nav{inset:3.8rem 0 auto;padding:0 1rem}
+ .story-nav .audio-toggle{position:absolute;top:-3.1rem;right:.65rem}
 }
 @media(max-width:700px){
- .story-nav{top:3.5rem;left:50%;right:auto;transform:translateX(-50%);
-   max-width:calc(100% - 1rem)}
+ .story-nav{inset:3.5rem 0 auto;transform:none;max-width:none;padding:0 .5rem}
  .story-nav ul{justify-content:center}
- .story-nav .audio-toggle{position:fixed;top:.5rem;right:.5rem}
+ .story-nav .audio-toggle{position:absolute;top:-3rem;right:.5rem}
  .story-return-site{top:.5rem;left:.5rem}
  .story-copy h1,.hosts-stage h1{font-size:clamp(1.8rem,7vw,3rem);white-space:normal}
  .host-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
