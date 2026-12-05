@@ -84,3 +84,85 @@
   .arrival-overlay{max-height:none;overflow:visible}
 }
 @media(prefers-reduced-motion:reduce){.host-figure.has-portrait{transition:none}}
+
+
+/* Round 2 review: page framing, arrows, centered navigation, and dialog layout. */
+.story::before{display:none}
+.story-nav{
+  position:absolute;top:.85rem;left:50%;right:auto;inset:auto;
+  transform:translateX(-50%);width:max-content;
+  max-width:calc(100% - 21rem);
+  z-index:7;justify-content:center;padding:0;
+}
+.story-nav ul{justify-content:center}
+.story-nav a{
+  background:rgba(43,23,31,.76);border-color:rgba(231,198,123,.72);
+  backdrop-filter:blur(5px)
+}
+.story-nav a:hover{background:rgba(97,49,56,.92);box-shadow:0 0 1.1rem rgba(246,211,141,.28)}
+.story-nav .audio-toggle{
+  position:fixed;top:1rem;right:1rem;
+  z-index:12
+}
+.story-return-site{top:1rem;left:1rem}
+.story-arrow{
+  background:rgba(47,25,33,.28);border-color:rgba(236,201,130,.85);
+  backdrop-filter:blur(3px);
+  transition:background .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.story-arrow:hover{
+  background:rgba(75,38,47,.55);
+  border-color:#ffe6a5;
+  box-shadow:0 0 1.25rem rgba(245,206,122,.73),inset 0 0 .9rem rgba(245,206,122,.25)
+}
+.story-copy h1,.hosts-stage h1{font-size:clamp(2.3rem,5.2vw,4.8rem);white-space:nowrap}
+.hosts-stage{background:transparent;border:0;max-width:86rem}
+.arrival-overlay{
+  background:transparent;border:0;
+  padding:clamp(.6rem,1.8vw,1.4rem);
+}
+.arrival-overlay>h1{text-shadow:0 2px 1.1rem #130b0b}
+.arrival-panel{box-shadow:0 .6rem 1.5rem rgba(0,0,0,.22)}
+.arrival-reading{align-items:stretch}
+.arrival-image{
+  display:block;min-height:15rem;margin:0;
+  padding:0;border:1px solid #b8965e;
+  background:#e4d0af;box-shadow:0 .4rem 1rem rgba(0,0,0,.15)
+}
+.arrival-image img{
+  width:100%;height:100%;max-height:27rem;min-height:15rem;
+  object-fit:cover;object-position:center center;
+}
+.story-dialog{width:min(75rem,calc(100% - 2rem));max-height:90svh}
+.profile-heading{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:.5rem 1rem;
+}
+.profile-heading h2{flex:0 1 auto}
+.profile-actions{margin:0;display:flex;align-items:center;justify-content:flex-end;gap:.6rem}
+.story-dialog .profile-actions button{
+  margin:0;min-height:2.6rem;padding:.65rem .8rem
+}
+.profile-document{min-height:15rem}
+.profile-iframe{width:100%;height:clamp(18rem,48vh,31rem)}
+.profile-source{text-align:right;font-style:italic}
+.profile-source a{font-size:.85rem}
+@media(max-width:1050px){
+ .story-nav{top:3.8rem;max-width:calc(100% - 2rem)}
+ .story-nav .audio-toggle{position:fixed;top:.65rem;right:.65rem}
+}
+@media(max-width:700px){
+ .story-nav{top:3.5rem;left:50%;right:auto;transform:translateX(-50%);
+   max-width:calc(100% - 1rem)}
+ .story-nav ul{justify-content:center}
+ .story-nav .audio-toggle{position:fixed;top:.5rem;right:.5rem}
+ .story-return-site{top:.5rem;left:.5rem}
+ .story-copy h1,.hosts-stage h1{font-size:clamp(1.8rem,7vw,3rem);white-space:normal}
+ .host-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .profile-heading{align-items:flex-start;flex-direction:column}
+ .profile-actions{justify-content:flex-start}
+ .story-dialog{width:calc(100% - 1rem)}
+ .profile-iframe{height:38vh}
+ .arrival-image img{max-height:14rem}
+}
+@media(prefers-reduced-motion:reduce){.story-arrow{transition:none}}
