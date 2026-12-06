@@ -8,8 +8,15 @@
  const ready=()=>{artworkReady=true;frame.hidden=false;stage.classList.add("art-ready");};
  const unavailable=()=>{artworkReady=false;frame.hidden=true;stage.classList.remove("art-ready");if(toggle)toggle.hidden=true;};
  image.addEventListener("load",ready);
- image.addEventListener("error",unavailable);
- if(image.complete){if(image.naturalWidth>0)ready();else unavailable();}
+ image.addEventListener("error", () => {
+   if (!image.dataset.fallbackAttempted && image.dataset.fallbackSrc) {
+     image.dataset.fallbackAttempted = "true";
+     image.src = image.dataset.fallbackSrc;
+     return;
+   }
+   unavailable();
+ });
+ if(image.complete){if(image.naturalWidth>0)ready();else if(image.dataset.fallbackSrc){image.dataset.fallbackAttempted="true";image.src=image.dataset.fallbackSrc;}else unavailable();}
  if(toggle) toggle.addEventListener("click",()=>{
    if(!artworkReady)return;
    const lab=frame.dataset.mode!=="delos";
