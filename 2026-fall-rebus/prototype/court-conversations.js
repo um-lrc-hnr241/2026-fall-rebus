@@ -113,7 +113,10 @@
   });
   document.querySelectorAll("[data-host]").forEach(button => {
     button.addEventListener("click", () => {
-      trailButtons.forEach(b => b.toggleAttribute("aria-current", b.dataset.trailHost === button.dataset.host));
+      trailButtons.forEach(b => {
+        if (b.dataset.trailHost === button.dataset.host) b.setAttribute("aria-current", "step");
+        else b.removeAttribute("aria-current");
+      });
     });
   });
 })();
