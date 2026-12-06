@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="court-gallery.css">
   <script src="story.js" defer></script>
   <script src="court-gallery.js" defer></script>
+  <script src="court-conversations.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to the story</a>
@@ -19,17 +20,28 @@
   <main class="story" id="main" style="--scene-image:url('https://media.admiddleeast.com/photos/67801eac08ae1fbf0d9bfb34/16:9/w_5456,h_3069,c_limit/GettyImages-654129350.jpg')">
     <a class="story-arrow previous" href="enter-court.html" data-story-link data-direction="back" aria-label="Go back to Enter the Court"><span class="arrow-icon" aria-hidden="true">←</span><span class="arrow-label">Enter the Court</span></a>
     <a class="story-arrow next" href="escape-gardens.html" data-story-link data-direction="forward" aria-label="Continue to Escape to the Gardens"><span class="arrow-icon" aria-hidden="true">→</span><span class="arrow-label">Escape to the Gardens</span></a>
-    <section class="hosts-stage" aria-labelledby="page-title"><h1 id="page-title">Meet your Hosts</h1><p class="hosts-intro">Within the crowd, six hosts invite you into a conversation about consciousness. Find one and discover their writing.</p>
+    <section class="hosts-stage" aria-labelledby="page-title"><h1 id="page-title">Meet your Hosts</h1><p class="hosts-intro">Move among the courtiers: six perspectives on consciousness, identity, and freedom. Select anyone, or follow the path from our shared Build 2.</p>
+      <nav class="court-argument-trail" data-court-trail aria-label="Optional path through the team’s Build 2 argument">
+        <p class="court-trail-heading">FOLLOW THE ARGUMENT <span>— A SIX-PART CONVERSATION</span></p>
+        <ol>
+          <li><button type="button" data-trail-host="danielle"><small>01</small> Danielle <em>Relations</em></button></li>
+          <li><button type="button" data-trail-host="theadora"><small>02</small> Theadora <em>Inner world</em></button></li>
+          <li><button type="button" data-trail-host="maya"><small>03</small> Maya <em>Leisure</em></button></li>
+          <li><button type="button" data-trail-host="lilly"><small>04</small> Lilly <em>Identity</em></button></li>
+          <li><button type="button" data-trail-host="faizan"><small>05</small> Faizan <em>Programming</em></button></li>
+          <li><button type="button" data-trail-host="catherine"><small>06</small> Catherine <em>Choice</em></button></li>
+        </ol>
+      </nav>
       <div class="court-gallery-tools"><button class="court-mode-toggle" type="button" aria-pressed="false">View through Delos</button></div>
       <div class="court-panorama-scroll" tabindex="0" role="region" aria-label="Scrollable Versailles ballroom scene. Six courtiers can be selected.">
       <figure class="court-tableau" data-mode="court" hidden aria-label="Crowded eighteenth-century ballroom with six selectable fictional courtiers mingling among many guests">
-        <img src="../../images/rebus-court-crowd.jpg" alt="An ornate Hall of Mirrors crowded with dozens of guests at a ball. Six courtier figures are integrated throughout the gathering rather than posed in a line." loading="eager">
+        <img src="../../images/rebus-court-crowd-navy.jpg" data-fallback-src="../../images/rebus-court-crowd.jpg" alt="An ornate Hall of Mirrors crowded with dozens of guests at a ball. Six courtier figures are integrated throughout the gathering rather than posed in a line." loading="eager">
         <button type="button" class="court-hotspot" data-host="theadora" aria-label="Select the seated courtier with a fan: Theadora, the Social Observer" aria-haspopup="dialog"><span>Theadora</span></button>
-        <button type="button" class="court-hotspot" data-host="faizan" aria-label="Select the teal-coated gentleman: Faizan, the Masked Courtier" aria-haspopup="dialog"><span>Faizan</span></button>
+        <button type="button" class="court-hotspot" data-host="faizan" aria-label="Select the navy-coated gentleman: Faizan, the Programmed Self" aria-haspopup="dialog"><span>Faizan</span></button>
         <button type="button" class="court-hotspot" data-host="lilly" aria-label="Select the courtier in floral brocade: Lilly, the Fashioned Self" aria-haspopup="dialog"><span>Lilly</span></button>
-        <button type="button" class="court-hotspot" data-host="catherine" aria-label="Select the blue-coated reader: Catherine, the Deliberator" aria-haspopup="dialog"><span>Catherine</span></button>
+        <button type="button" class="court-hotspot" data-host="catherine" aria-label="Select the pale-blue-coated reader: Catherine, the Deliberating Self" aria-haspopup="dialog"><span>Catherine</span></button>
         <button type="button" class="court-hotspot" data-host="danielle" aria-label="Select the lavender-gowned courtier: Danielle, the Relational Self" aria-haspopup="dialog"><span>Danielle</span></button>
-        <button type="button" class="court-hotspot" data-host="maya" aria-label="Select the gentleman in dark green: Maya, the Escape Seeker" aria-haspopup="dialog"><span>Maya</span></button>
+        <button type="button" class="court-hotspot" data-host="maya" aria-label="Select the emerald-green gentleman with a letter: Maya, the Safe Thrill" aria-haspopup="dialog"><span>Maya</span></button>
       </figure>
       </div>
       <p class="court-gallery-caption">An evening at court · Select a courtier to discover a perspective on the self <span class="court-swipe-hint">· Swipe to explore</span></p>
@@ -42,7 +54,18 @@
         <button class="host-card" type="button" data-host="maya" aria-haspopup="dialog"><span class="host-name">Maya</span><span class="host-figure has-portrait" aria-hidden="true"><img src="../../images/maya_character.png" alt=""></span></button>
       </div>
     </section>
-    <dialog class="story-dialog host-profile-dialog" aria-labelledby="profile-name"><div class="featured-courtier" aria-hidden="true"><img data-featured-image src="../../images/catherine_character.png" alt=""></div><div class="profile-heading"><h2 id="profile-name" data-profile-name></h2><div class="profile-actions"><button type="button" data-profile-build aria-pressed="true">Host Build</button><button type="button" data-profile-journal-button aria-pressed="false">Personal Journal</button></div></div><p data-profile-details></p><p class="dialog-quote" data-profile-quote></p><div class="profile-document" data-profile-document aria-live="polite"></div><p class="profile-archive"><a data-profile-archive href="../../people.html">Explore all of this host’s Builds ↗</a></p><p class="profile-source"><a data-profile-source href="#" target="_blank" rel="noopener noreferrer">Not displaying right? Open the source file in a new tab ↗</a></p></dialog>
+    <dialog class="story-dialog host-profile-dialog" aria-labelledby="profile-name"><div class="featured-courtier" aria-hidden="true"><img data-featured-image src="../../images/catherine_character.png" alt=""></div><div class="profile-heading"><h2 id="profile-name" data-profile-name></h2><div class="profile-actions"><button type="button" data-profile-build aria-pressed="true">Host Build</button><button type="button" data-profile-journal-button aria-pressed="false">Personal Journal</button></div></div><p data-profile-details></p><p class="dialog-quote" data-profile-quote></p>
+    <section class="court-conversation" data-court-dialogue aria-label="A conversation about consciousness">
+      <div class="court-conversation-heading"><span data-court-position>01 / 06</span><span data-court-role>The Relational Self</span></div>
+      <p class="court-conversation-lead" data-court-lead></p>
+      <h3 data-court-question></h3>
+      <p data-court-insight hidden></p>
+      <p class="court-conversation-source" data-court-source></p>
+      <div class="court-conversation-actions">
+        <button type="button" data-court-expand>Hear the reasoning</button>
+        <button type="button" data-court-next>Next courtier</button>
+      </div>
+    </section><div class="profile-document" data-profile-document aria-live="polite"></div><p class="profile-archive"><a data-profile-archive href="../../people.html">Explore all of this host’s Builds ↗</a></p><p class="profile-source"><a data-profile-source href="#" target="_blank" rel="noopener noreferrer">Not displaying right? Open the source file in a new tab ↗</a></p></dialog>
   </main>
   <script src="../../audio.js"></script>
 </body>
