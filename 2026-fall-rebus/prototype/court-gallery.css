@@ -99,3 +99,72 @@
 @media(prefers-reduced-motion:reduce) {
  .court-hotspot::before,.court-hotspot span {transition:none}
 }
+
+
+/* Six-part discussion based on the authors' explicit transitions in Team Build 2. */
+.court-argument-trail {
+  margin: .75rem auto 1rem; width:min(92%, 80rem); color:#f6e5bf;
+}
+.court-trail-heading {
+  margin:0 0 .4rem; text-align:center;
+  font:700 .72rem/1.4 system-ui,sans-serif; letter-spacing:.14em;
+  color:#e4c58a;
+}
+.court-trail-heading span { color:#eedfc0; font-weight:400; letter-spacing:.04em; }
+.court-argument-trail ol {
+  list-style:none;display:flex;justify-content:center;flex-wrap:wrap;
+  gap:.45rem;margin:0;padding:0;
+}
+.court-argument-trail li {display:block}
+.court-argument-trail button {
+  display:flex;align-items:center;gap:.45rem;min-height:2.4rem;
+  padding:.42rem .7rem;border:1px solid rgba(225,191,123,.64);
+  color:#fff3db;background:rgba(35,18,24,.86);
+  font:600 .79rem/1.15 system-ui,sans-serif;
+  cursor:pointer;transition:background .18s ease,border-color .18s ease;
+}
+.court-argument-trail button small {color:#d5b679;font-size:.67rem}
+.court-argument-trail button em {font:italic .81rem Georgia,serif;color:#e4ceb0}
+.court-argument-trail button:hover,
+.court-argument-trail button:focus-visible,
+.court-argument-trail button[aria-current] {
+  border-color:#f8da9f;background:#673e43;
+}
+.court-argument-trail button:focus-visible {outline:2px solid #ffe4a3;outline-offset:2px}
+.court-conversation {
+  margin:1rem 0 1.25rem;padding:1rem 1.2rem;
+  border-left:3px solid #b78949;
+  background:linear-gradient(110deg,#f7ebd1,#fff9eb);
+}
+.court-conversation-heading {
+  display:flex;justify-content:space-between;gap:1rem;
+  color:#775126;font:700 .66rem system-ui,sans-serif;letter-spacing:.11em;
+  text-transform:uppercase;
+}
+.court-conversation-lead {font:italic 1.05rem/1.4 Georgia,serif;color:#55412b}
+.story-dialog .court-conversation h3 {
+  margin:.4rem 0 .6rem;color:#3c2425;
+  font:600 clamp(1.17rem,2.2vw,1.45rem)/1.34 Georgia,serif;
+}
+.court-conversation [data-court-insight] {font-size:.95rem;line-height:1.55}
+.court-conversation [hidden] {display:none!important}
+.court-conversation-source {margin:.45rem 0;color:#76634b;font:italic .73rem/1.45 system-ui,sans-serif}
+.court-conversation-actions {display:flex;flex-wrap:wrap;gap:.5rem}
+.story-dialog .court-conversation-actions button {
+  margin:0;min-height:2.45rem;
+  padding:.5rem .75rem;border:1px solid #754c3c;
+  background:#5a303a;color:#fff7e8;font:600 .8rem system-ui,sans-serif;
+}
+.story-dialog .court-conversation-actions button:last-child {
+  background:transparent;color:#482a20;
+}
+.story-dialog .court-conversation-actions button:hover {filter:brightness(1.13)}
+@media(max-width:780px) {
+ .court-trail-heading span {display:block}
+ .court-argument-trail button {padding:.38rem .52rem}
+ .court-argument-trail button em {display:none}
+ .court-conversation {padding:.75rem .9rem}
+}
+@media(prefers-reduced-motion:reduce) {
+ .court-argument-trail button {transition:none}
+}
