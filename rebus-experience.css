@@ -39,7 +39,12 @@
 }
 .home-page .site-header nav a:hover,
 .home-page .site-header nav a[aria-current="page"] {color:#fff;border-color:var(--rebus-gold);}
-.home-page .audio-control {display:none}
+.home-page .audio-control {display:list-item}
+.home-page .audio-toggle {
+ min-height:2.25rem;padding:.35rem .55rem;border:1px solid #7c6551;
+ color:#ecd5ab;background:#29141c;font:600 .72rem/1.2 var(--sans);
+}
+.home-page .audio-toggle:hover:not(:disabled) {color:#24131a;background:#e6c58e}
 .home-page .mobile-menu-toggle {display:none}
 .home-page .rebus-hero {
   position:relative;isolation:isolate;display:grid;place-items:center;
@@ -211,7 +216,7 @@
     font:600 .78rem var(--sans);cursor:pointer;
   }
   .home-page .site-main-nav {width:100%}
-  .home-page .has-experience-js .site-main-nav {display:none}
+  
   .home-page.has-experience-js .site-main-nav:not(.nav-open) {display:none}
   .home-page .site-main-nav ul {justify-content:center;gap:.7rem}
   .home-page .site-main-nav.nav-open {display:block}
