@@ -184,3 +184,18 @@
   }
   .court-hosts-page .story-arrow {position:fixed;top:auto;bottom:.5rem;}
 }
+
+
+/* Interaction polish: touch discoverability and a visible exit from the host dialog. */
+.host-profile-dialog .profile-close-visible {
+ position:sticky;top:.4rem;float:right;z-index:25;
+ display:grid;place-items:center;width:2.6rem;height:2.6rem;margin:0 0 .2rem .65rem;
+ border:1px solid #a57b44;border-radius:50%;background:#f8e9c7;color:#41262a;
+ font:1.6rem/1 system-ui,sans-serif;cursor:pointer;
+}
+.host-profile-dialog .profile-close-visible:hover {background:#eacb92}
+.host-profile-dialog .profile-close-visible:focus-visible {outline:3px solid #9b5a37;outline-offset:3px}
+@media (hover:none), (pointer:coarse) {
+ .court-hotspot span {opacity:1;bottom:4%;padding:.32rem .45rem;background:#281820e8}
+ .court-hotspot::before {width:12px;height:12px;opacity:1;box-shadow:0 0 0 3px #37212299,0 0 12px 5px #f2d49c99}
+}
