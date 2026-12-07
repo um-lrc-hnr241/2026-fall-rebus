@@ -119,4 +119,16 @@
       });
     });
   });
+
+  // Deep-link a homepage theme directly to the associated conversation.
+  function openLinkedHost() {
+    const id=window.location.hash.slice(1).toLowerCase();
+    if(!Object.prototype.hasOwnProperty.call(voices,id)) return;
+    const target=stage.querySelector('.host-card[data-host="' + id + '"]');
+    if(target && !dialog.open) target.click();
+  }
+  const dismiss=dialog.querySelector("[data-close-profile]");
+  dismiss?.addEventListener("click",()=>dialog.close());
+  window.addEventListener("hashchange",openLinkedHost);
+  if(window.location.hash) window.requestAnimationFrame(openLinkedHost);
 })();
