@@ -13,11 +13,11 @@
 .court-hotspot:hover::after,.court-hotspot:focus-visible::after {opacity:1}
 .court-hotspot:focus-visible {outline:3px solid #ffe4a1; outline-offset:3px;}
 .court-hotspot span {position:absolute;left:50%;top:-13%;transform:translateX(-50%);white-space:nowrap;padding:.15rem .55rem;border:1px solid #d6b377aa;background:#25161dcc;text-shadow:0 2px 5px #100c0e;font:600 clamp(.75rem,1.7vw,1.2rem) Georgia,serif;}
-.court-hotspot[data-host="theadora"] {left:3%}
+.court-hotspot[data-host="danielle"] {left:3%}
 .court-hotspot[data-host="faizan"] {left:17%}
-.court-hotspot[data-host="lilly"] {left:31%}
+.court-hotspot[data-host="theadora"] {left:31%}
 .court-hotspot[data-host="catherine"] {left:48%}
-.court-hotspot[data-host="danielle"] {left:64%}
+.court-hotspot[data-host="lilly"] {left:64%}
 .court-hotspot[data-host="maya"] {left:81%}
 .hosts-stage.art-ready .host-grid {display:none}
 .court-tableau[data-mode="delos"]>img {filter:saturate(.52) hue-rotate(161deg) contrast(1.06) brightness(.9);}
@@ -68,11 +68,11 @@
  opacity:0;transition:opacity .2s ease;
 }
 .court-hotspot:hover span,.court-hotspot:focus-visible span {opacity:1}
-.court-hotspot[data-host="theadora"] {left:1.5%;top:44%;width:18.5%;height:54%}
+.court-hotspot[data-host="danielle"] {left:1.5%;top:44%;width:18.5%;height:54%}
 .court-hotspot[data-host="faizan"] {left:17%;top:29%;width:13%;height:64%}
-.court-hotspot[data-host="lilly"] {left:30%;top:32%;width:20%;height:66%}
+.court-hotspot[data-host="theadora"] {left:30%;top:32%;width:20%;height:66%}
 .court-hotspot[data-host="catherine"] {left:51%;top:31%;width:15%;height:63%}
-.court-hotspot[data-host="danielle"] {left:64%;top:31%;width:19%;height:65%}
+.court-hotspot[data-host="lilly"] {left:64%;top:31%;width:19%;height:65%}
 .court-hotspot[data-host="maya"] {left:82.5%;top:28%;width:17%;height:70%}
 @media (max-width:700px){
  .court-panorama-scroll {
