@@ -199,3 +199,12 @@
  .court-hotspot span {opacity:1;bottom:4%;padding:.32rem .45rem;background:#281820e8}
  .court-hotspot::before {width:12px;height:12px;opacity:1;box-shadow:0 0 0 3px #37212299,0 0 12px 5px #f2d49c99}
 }
+
+/* Inline essay text: same /final-builds/*.txt sources as the reading room. */
+.host-profile-dialog .profile-document{margin:1rem 0 0;min-height:0;padding:1rem;border-top:1px solid #bd9653;background:rgba(255,249,235,.7);}
+.host-profile-dialog .profile-build-heading{margin:.15rem 0 .9rem;color:#482b2e;font:600 1.55rem/1.2 Georgia,serif;}
+.host-profile-dialog .final-build-prose{max-width:70ch;font:400 1.1rem/1.65 Georgia,serif;color:#342822;}
+.host-profile-dialog .final-build-prose p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 1.2em;}
+.host-profile-dialog .final-build-note{color:#705d4b;font:italic 1rem/1.55 Georgia,serif;}
+.story-dialog .profile-actions .final-build-link{margin:0;display:inline-flex;align-items:center;justify-content:center;min-height:2.65rem;font-size:.78rem;letter-spacing:.03em;}
+@media(max-width:700px){.host-profile-dialog .profile-document{padding:.75rem}.host-profile-dialog .final-build-prose{font-size:1.07rem}}
