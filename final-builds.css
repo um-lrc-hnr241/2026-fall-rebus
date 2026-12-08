@@ -1,0 +1,37 @@
+/* REBUS / Final Build 7 reading room: essays live on site, not in embeds. */
+.final-builds-page{background:#1e1118;color:#f4e6d0;}
+.final-builds-page .site-header,.final-builds-page .site-footer{
+  background:#2b1520;color:#f7e8d4;border-color:#836848;
+}
+.final-builds-page .site-header a,.final-builds-page .site-footer a{color:#f1ddc3;}
+.final-builds-page #main{max-width:100%;width:100%;padding:2.4rem clamp(1rem,3.8vw,4rem) 4rem;}
+.final-builds-intro{max-width:68rem;margin:0 auto 2.5rem;text-align:center;}
+.final-builds-eyebrow{font:600 .75rem/1.5 var(--mono,monospace);letter-spacing:.13em;text-transform:uppercase;color:#caa366;}
+.final-builds-intro h1{margin:.4rem 0;font:500 clamp(3rem,7vw,5rem)/1.05 var(--serif,Georgia,serif);color:#f7e7cf;}
+.final-builds-summary{margin:.75rem auto;max-width:38rem;color:#dbc5ae;font:italic 1.3rem/1.5 var(--serif,Georgia,serif);}
+.final-builds-layout{max-width:88rem;margin:0 auto;display:grid;grid-template-columns:minmax(11rem,15rem) minmax(0,1fr);gap:clamp(1rem,3vw,3rem);align-items:start;}
+.final-builds-nav{position:sticky;top:1.2rem;border:1px solid #8e6b44;background:#2d1b23;padding:1.1rem 1.15rem;}
+.final-builds-nav h2{font:500 1.35rem var(--serif,Georgia,serif);color:#e8c18b;margin:0 0 .85rem;}
+.final-builds-nav-list{list-style:none;margin:0;padding:0;}
+.final-builds-nav-list li+li{border-top:1px solid #695345;}
+.final-builds-nav-list a{display:block;padding:.7rem .3rem;text-decoration:none;color:#f1dec7;font:500 1rem/1.2 var(--sans,system-ui,sans-serif);}
+.final-builds-nav-list a:hover,.final-builds-nav-list a:focus-visible{color:#ffe0a6;text-decoration:underline;text-underline-offset:.25rem;}
+.final-builds-content{min-width:0;}
+.final-build-card{scroll-margin-top:1.5rem;margin:0 0 2rem;padding:clamp(1.4rem,3.5vw,3rem);background:#faf1e1;color:#392824;border:2px solid #b18a51;box-shadow:0 1rem 3rem #0005;}
+.final-build-card h2{font:500 clamp(2.8rem,4vw,4rem)/1.05 var(--serif,Georgia,serif);margin:.3rem 0;color:#491f2d;}
+.final-build-card h3{font:600 1.75rem var(--serif,Georgia,serif);color:#3e2a27;margin:1.35rem 0 1rem;border-bottom:1px solid #d3b886;padding-bottom:.45rem;}
+.final-build-major{margin:.25rem 0 1rem;color:#7a6250;font:500 .89rem var(--sans,system-ui,sans-serif);}
+.final-build-body{max-width:75ch;}
+.final-build-prose{font:400 clamp(1.08rem,1.5vw,1.23rem)/1.72 var(--serif,Georgia,serif);color:#2a2420;}
+.final-build-prose p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 1.25em;}
+.final-build-note{font:italic 1.1rem/1.6 var(--serif,Georgia,serif);color:#766457;padding:1rem 0;}
+.final-build-back{display:inline-block;margin-top:1.2rem;color:#7c482a;text-decoration:none;font:600 .82rem var(--sans,system-ui,sans-serif);}
+.final-build-back:hover{text-decoration:underline;}
+@media(max-width:780px){
+ .final-builds-layout{display:block;}
+ .final-builds-nav{position:static;margin-bottom:1.2rem;}
+ .final-builds-nav-list{display:flex;gap:.3rem 1rem;flex-wrap:wrap;}
+ .final-builds-nav-list li+li{border:0;}
+ .final-build-card{margin-bottom:1.25rem;}
+ .final-builds-page #main{padding:1.5rem .8rem 3rem;}
+}
