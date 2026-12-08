@@ -199,3 +199,18 @@
  .court-hotspot span {opacity:1;bottom:4%;padding:.32rem .45rem;background:#281820e8}
  .court-hotspot::before {width:12px;height:12px;opacity:1;box-shadow:0 0 0 3px #37212299,0 0 12px 5px #f2d49c99}
 }
+
+/* Full Build 7 essay text in the courtier's conversation panel. */
+.host-profile-dialog .profile-manuscript {
+  max-height:min(43vh,35rem); overflow:auto; margin:.8rem 0; padding:clamp(1rem,3vw,1.8rem);
+  border:1px solid #c9b48c; background:#fffaf1; scrollbar-color:#b49358 #fffaf1;
+  color:#2b2220;
+}
+.host-profile-dialog .profile-manuscript .essay-text {
+  max-width:72ch; margin:0 auto; font:1.03rem/1.83 Georgia,"Times New Roman",serif;
+}
+.host-profile-dialog .profile-manuscript .essay-text p { margin:0 0 1.25em; }
+.host-profile-dialog .profile-manuscript .essay-text h2 {
+  font:600 clamp(1.45rem,3vw,2rem)/1.2 Georgia,serif; color:#5c2935; margin:1.6em 0 .6em;
+}
+.host-profile-dialog .profile-manuscript .essay-text em { font-style:italic; }
