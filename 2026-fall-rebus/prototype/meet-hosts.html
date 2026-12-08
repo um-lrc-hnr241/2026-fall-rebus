@@ -7,6 +7,7 @@
   <title>Meet your Hosts — The Court at Delos</title>
   <link rel="stylesheet" href="story.css">
   <link rel="stylesheet" href="court-gallery.css">
+  <script src="../../final-build-loader.js" defer></script>
   <script src="story.js" defer></script>
   <script src="court-gallery.js" defer></script>
   <script src="court-conversations.js" defer></script>
@@ -20,8 +21,8 @@
   <main class="story" id="main" style="--scene-image:url('https://media.admiddleeast.com/photos/67801eac08ae1fbf0d9bfb34/16:9/w_5456,h_3069,c_limit/GettyImages-654129350.jpg')">
     <a class="story-arrow previous" href="enter-court.html" data-story-link data-direction="back" aria-label="Go back to Enter the Court"><span class="arrow-icon" aria-hidden="true">←</span><span class="arrow-label">Enter the Court</span></a>
     <a class="story-arrow next" href="escape-gardens.html" data-story-link data-direction="forward" aria-label="Continue to Escape to the Gardens"><span class="arrow-icon" aria-hidden="true">→</span><span class="arrow-label">Escape to the Gardens</span></a>
-    <section class="hosts-stage" aria-labelledby="page-title"><h1 id="page-title">Meet your Hosts</h1><p class="hosts-intro">Move among the courtiers: six perspectives on consciousness, identity, and freedom. Select anyone, or follow the path from our shared Build 2.</p>
-      <nav class="court-argument-trail" data-court-trail aria-label="Optional path through the team’s Build 2 argument">
+    <section class="hosts-stage" aria-labelledby="page-title"><h1 id="page-title">Meet your Hosts</h1><p class="hosts-intro">Move among the courtiers: six perspectives on consciousness, identity, and freedom. Select anyone, or follow the suggested six-part journey.</p>
+      <nav class="court-argument-trail" data-court-trail aria-label="Optional philosophical path through the six perspectives">
         <p class="court-trail-heading">FOLLOW THE ARGUMENT <span>— A SIX-PART CONVERSATION</span></p>
         <ol>
           <li><button type="button" data-trail-host="danielle"><small>01</small> Danielle <em>Relations</em></button></li>
@@ -54,7 +55,8 @@
         <button class="host-card" type="button" data-host="maya" aria-haspopup="dialog"><span class="host-name">Maya</span><span class="host-figure has-portrait" aria-hidden="true"><img src="../../images/maya_character.png" alt=""></span></button>
       </div>
     </section>
-    <dialog class="story-dialog host-profile-dialog" aria-labelledby="profile-name"><button class="profile-close-visible" type="button" data-close-profile aria-label="Close host conversation">×</button><div class="featured-courtier" aria-hidden="true"><img data-featured-image src="../../images/catherine_character.png" alt=""></div><div class="profile-heading"><h2 id="profile-name" data-profile-name></h2><div class="profile-actions"><button type="button" data-profile-build aria-pressed="true">Host Build</button><button type="button" data-profile-journal-button aria-pressed="false">Personal Journal</button></div></div><p data-profile-details></p><p class="dialog-quote" data-profile-quote></p>
+    <dialog class="story-dialog host-profile-dialog" aria-labelledby="profile-name"><button class="profile-close-visible" type="button" data-close-profile aria-label="Close host conversation">×</button><div class="featured-courtier" aria-hidden="true"><img data-featured-image src="../../images/catherine_character.png" alt=""></div><div class="profile-heading"><h2 id="profile-name" data-profile-name></h2>
+    <div class="profile-actions"><a class="final-build-link" data-profile-final-link href="../../people.html">READ FINAL BUILD 7 ↗</a></div></div><p data-profile-details></p><p class="dialog-quote" data-profile-quote></p>
     <section class="court-conversation" data-court-dialogue aria-label="A conversation about consciousness">
       <div class="court-conversation-heading"><span data-court-position>01 / 06</span><span data-court-role>The Relational Self</span></div>
       <p class="court-conversation-lead" data-court-lead></p>
@@ -65,7 +67,10 @@
         <button type="button" data-court-expand>Hear the reasoning</button>
         <button type="button" data-court-next>Next courtier</button>
       </div>
-    </section><div class="profile-document" data-profile-document aria-live="polite"></div><p class="profile-archive"><a data-profile-archive href="../../people.html">Explore all of this host’s Builds ↗</a></p><p class="profile-source"><a data-profile-source href="#" target="_blank" rel="noopener noreferrer">Not displaying right? Open the source file in a new tab ↗</a></p></dialog>
+    </section><section class="profile-document" aria-label="Final Build 7" aria-live="polite">
+      <h3 class="profile-build-heading">Final Build 7</h3>
+      <div data-profile-build-text></div>
+    </section></dialog>
   </main>
   <script src="../../audio.js"></script>
 </body>
