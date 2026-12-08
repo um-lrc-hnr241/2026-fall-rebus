@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+:root{--paper:#f7f2e6;--light:#fffaf1;--ink:#29221f;--wine:#5c2935;--gold:#98753c;--line:#d3c5ac}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.78 Inter,system-ui,sans-serif}
+a{color:var(--wine);text-underline-offset:.18em}a:focus-visible,button:focus-visible{outline:3px solid #a45f59;outline-offset:4px}
+.reading-progress{position:fixed;top:0;left:0;height:3px;width:0;background:#ae894b;z-index:10;pointer-events:none}
+.site-header{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1rem clamp(1rem,4vw,4rem);border-bottom:1px solid var(--line);background:var(--light)}
+.site-header a{text-decoration:none}.wordmark{font:600 1.15rem 'Cormorant Garamond',Georgia,serif;letter-spacing:.19em;color:var(--wine)}
+.site-header nav{display:flex;flex-wrap:wrap;gap:.75rem 1.4rem;font:500 .72rem 'IBM Plex Mono',monospace}.site-header nav a:hover{text-decoration:underline}
+.essay-shell{max-width:880px;margin:0 auto;padding:clamp(2rem,6vw,5rem) clamp(1.1rem,5vw,4.5rem) 6rem;background:var(--light);box-shadow:0 10px 60px #35251b0d}
+.folio{font:500 .72rem/1.5 'IBM Plex Mono',monospace;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
+.essay-head{padding-bottom:2rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.essay-head h1{font:600 clamp(2.6rem,7vw,4.8rem)/1.02 'Cormorant Garamond',Georgia,serif;color:var(--wine);margin:.7rem 0 1rem}
+.essay-head .author{font:500 1rem Inter,sans-serif;margin:.5rem 0 1.1rem}.essay-head .notice{font-size:.82rem;color:#75695a}
+.essay-text{max-width:72ch;margin:auto;font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.03rem,1.5vw,1.14rem);line-height:1.85;overflow-wrap:anywhere}
+.essay-text p{margin:0 0 1.36em}.essay-text h2{font:600 2.1rem/1.2 'Cormorant Garamond',Georgia,serif;margin:2em 0 .65em;color:var(--wine)}
+.essay-text blockquote{margin:1.5rem 0;padding-left:1.5rem;border-left:3px solid var(--gold);font-style:italic}.essay-text strong,.essay-text em{color:#332b29}
+.essay-index{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line);font:500 .78rem Inter,sans-serif}
+.site-footer{text-align:center;padding:2rem;color:#746754;font-size:.8rem}
+.library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;list-style:none;margin:2rem 0;padding:0}
+.library-grid a{display:block;padding:1.5rem 1.1rem;border:1px solid var(--line);background:var(--paper);text-decoration:none}
+.library-grid a:hover{border-color:var(--gold);background:#f3e8d4}.library-grid strong{display:block;font:600 1.75rem 'Cormorant Garamond',Georgia,serif}
+.library-grid small{display:block;color:#62594e;margin-top:.25rem}
+@media(max-width:600px){.essay-shell{padding:2rem 1.1rem 4rem}.site-header nav{gap:.5rem 1rem}.essay-text{font-size:1.04rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
