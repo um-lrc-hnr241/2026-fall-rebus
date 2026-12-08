@@ -9,7 +9,7 @@ const hosts = [
       3: "https://docs.google.com/document/d/1UyQ0GAiFHYjhmSYvwML6Ns7B9rhk8WIbKt15JggvLWg/edit?tab=t.0",
       4: "https://docs.google.com/document/d/1D7v36A1imEf9Ai6xAk8AyzsH7LxTJ_RXNYbXZUGcJ6Q/edit?tab=t.0",
       5: "https://docs.google.com/document/d/1ngfUIuj0_3xTJlaN9BeUuewwcrp4eDsW7whYupvkqVQ/edit?tab=t.z32hnyhbhiux",
-      7: "", 8: ""
+      7: "builds/build-7/faizan.html", 8: ""
     }
   },
   {
@@ -22,7 +22,7 @@ const hosts = [
       3: "https://docs.google.com/document/d/1BrXzzSilIu_xqdHavnrsRYexZjdxD0jObvgDby0Lc5Y/edit?usp=sharing",
       4: "https://docs.google.com/document/d/1dPM8wvqAMi3OWE_xnhf4MsRXi1qioZwwwiEub2jxEXg/edit?usp=sharing",
       5: "https://docs.google.com/document/d/1tWon0lkCHi3dVEFFladzLJ9e9LutvH9kKa2gtLjrY3c/edit?usp=sharing",
-      7: "", 8: ""
+      7: "builds/build-7/theadora.html", 8: ""
     }
   },
   {
@@ -35,7 +35,7 @@ const hosts = [
       3: "https://docs.google.com/document/d/10U-7LWjd1ln4YGXNGvC3z61W3Sy8MgpM4_HC36h4cbI/edit?tab=t.0",
       4: "https://docs.google.com/document/d/1MYjzNuQooHac7HT3arEgguhk6cJpslrgdLaqhtSmapY/edit?tab=t.0",
       5: "https://docs.google.com/document/d/1AdnxgzNE5WlvDndQpyjeh_A2Xv8bR5Dhx1Vw8MuaUII/edit?tab=t.0",
-      7: "", 8: ""
+      7: "builds/build-7/catherine.html", 8: ""
     }
   },
   {
@@ -48,7 +48,7 @@ const hosts = [
       3: "https://docs.google.com/document/d/1IBLhhsbrpmWZyf2AbwcaQcLfyNi_x6Be0ziMO2cCDYs/edit?usp=sharing",
       4: "https://docs.google.com/document/d/1bC5ahBXRDwizaZND32xNU7S4AYnAeGEl3CHQp2Ls4Gs/edit?usp=sharing",
       5: "https://docs.google.com/document/d/1xQu1JRMr9cb4MMnrSFX-1ONo76Dt_1aYBn0mghbgr34/edit?usp=sharing",
-      7: "", 8: ""
+      7: "builds/build-7/danielle.html", 8: ""
     }
   },
   {
@@ -61,7 +61,7 @@ const hosts = [
       3: "https://docs.google.com/document/d/1SKxrzOAY4lKHbc3bUef1Ij1o9AXpr0A7Rt12_uudrpo/edit?tab=t.0",
       4: "https://docs.google.com/document/d/1YVGJmkRtqnCxoUkPdjCO3S8YhUoUmHEyyHKLUhFEgI4/edit?tab=t.0",
       5: "https://docs.google.com/document/d/1J7KRlijpNXGWo4sgJlFLgTOGF5zv9ggqhLYJkv6WmLY/edit?tab=t.0",
-      7: "", 8: ""
+      7: "builds/build-7/maya.html", 8: ""
     }
   },
   {
@@ -74,7 +74,7 @@ const hosts = [
       3: "https://docs.google.com/document/d/1ERdRUF7_imu8JhjPZaSSGIqHI9mcOkPuMmhQA8S3jxo/edit?usp=sharing",
       4: "https://docs.google.com/document/d/1y3OVC7ZUcVoaWyowFX1LzWDE5Q4O6sYJtg7K96PGL74/edit?usp=sharing",
       5: "https://docs.google.com/document/d/1glEahD9Wod-vS_drFq3k4mchTWurOyZHQNnQwGqAFuM/edit?usp=sharing",
-      7: "", 8: ""
+      7: "builds/build-7/lilly.html", 8: ""
     }
   }
 ];
@@ -167,7 +167,23 @@ hosts.forEach((host, hostIndex) => {
     if (writingIndex !== 0) panel.hidden = true;
     const panelTitle = make("h3", "", writing.label);
     panel.append(panelTitle);
-    if (writing.file) {
+    if (writing.key === "build-7" && writing.file) {
+      // Build 7 is published as HTML on the Rebus site, never as a Google Doc embed.
+      const reading = make("div", "on-site-manuscript");
+      reading.textContent = "Opening the manuscript…";
+      panel.append(reading);
+      fetch(writing.file).then((res) => {
+        if (!res.ok) throw new Error("Manuscript unavailable");
+        return res.text();
+      }).then((markup) => {
+        const page = new DOMParser().parseFromString(markup, "text/html");
+        const essay = page.querySelector("article.essay-text");
+        if (!essay) throw new Error("Manuscript content missing");
+        reading.replaceChildren(essay.cloneNode(true));
+      }).catch(() => {
+        reading.textContent = "This manuscript couldn't load here. Use the full-page reading link above.";
+      });
+    } else if (writing.file) {
       const preview = make("iframe", "document-preview");
       preview.src = writing.file.replace(/\/edit(?:\?.*)?(?:#.*)?$/, "/preview");
       preview.title = `${host.name}, ${writing.label} document preview`;
@@ -193,6 +209,8 @@ hosts.forEach((host, hostIndex) => {
   });
 
   section.append(tabNav, sourceNote, display);
+  // Show the correct source link for the initially selected journal.
+  selectWriting(tabNav.querySelector('[role="tab"]'), tabNav, display);
   const back = make("a", "back-link", "Back to Top ↑");
   back.href = "#page-title";
   section.append(back);
@@ -231,10 +249,15 @@ app.append(layout);
 function selectWriting(selected, tabNav, display) {
   const sourceNote = display.parentElement.querySelector(".source-fallback");
   if (selected.dataset.sourceUrl) {
-    const sourceLink = make("a", "", "Not displaying right? Open the source file in a new tab ↗");
+    const local = selected.dataset.sourceUrl.startsWith("builds/build-7/");
+    const sourceLink = make("a", "", local
+      ? "Read the complete Build 7 on this website ↗"
+      : "Not displaying right? Open the source file in a new tab ↗");
     sourceLink.href = selected.dataset.sourceUrl;
-    sourceLink.target = "_blank";
-    sourceLink.rel = "noopener noreferrer";
+    if (!local) {
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noopener noreferrer";
+    }
     sourceNote.replaceChildren(sourceLink);
   } else {
     sourceNote.textContent = "Not displaying right? Source file unavailable: no Google Docs URL was supplied in the planning document.";
