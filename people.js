@@ -266,8 +266,8 @@ function selectWriting(selected, tabNav, display) {
     const active = tab === selected;
     tab.setAttribute("aria-selected", String(active));
     tab.tabIndex = active ? 0 : -1;
-    document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+    display.querySelector("#" + tab.getAttribute("aria-controls")).hidden = !active;
   });
-  const panel = document.getElementById(selected.getAttribute("aria-controls"));
+  const panel = display.querySelector("#" + selected.getAttribute("aria-controls"));
   display.setAttribute("aria-label", panel.querySelector("h3").textContent);
 }
