@@ -13,11 +13,11 @@
 .court-hotspot:hover::after,.court-hotspot:focus-visible::after {opacity:1}
 .court-hotspot:focus-visible {outline:3px solid #ffe4a1; outline-offset:3px;}
 .court-hotspot span {position:absolute;left:50%;top:-13%;transform:translateX(-50%);white-space:nowrap;padding:.15rem .55rem;border:1px solid #d6b377aa;background:#25161dcc;text-shadow:0 2px 5px #100c0e;font:600 clamp(.75rem,1.7vw,1.2rem) Georgia,serif;}
-.court-hotspot[data-host="theadora"] {left:3%}
+.court-hotspot[data-host="danielle"] {left:3%}
 .court-hotspot[data-host="faizan"] {left:17%}
-.court-hotspot[data-host="lilly"] {left:31%}
+.court-hotspot[data-host="theadora"] {left:31%}
 .court-hotspot[data-host="catherine"] {left:48%}
-.court-hotspot[data-host="danielle"] {left:64%}
+.court-hotspot[data-host="lilly"] {left:64%}
 .court-hotspot[data-host="maya"] {left:81%}
 .hosts-stage.art-ready .host-grid {display:none}
 .court-tableau[data-mode="delos"]>img {filter:saturate(.52) hue-rotate(161deg) contrast(1.06) brightness(.9);}
@@ -68,11 +68,11 @@
  opacity:0;transition:opacity .2s ease;
 }
 .court-hotspot:hover span,.court-hotspot:focus-visible span {opacity:1}
-.court-hotspot[data-host="theadora"] {left:1.5%;top:44%;width:18.5%;height:54%}
+.court-hotspot[data-host="danielle"] {left:1.5%;top:44%;width:18.5%;height:54%}
 .court-hotspot[data-host="faizan"] {left:17%;top:29%;width:13%;height:64%}
-.court-hotspot[data-host="lilly"] {left:30%;top:32%;width:20%;height:66%}
+.court-hotspot[data-host="theadora"] {left:30%;top:32%;width:20%;height:66%}
 .court-hotspot[data-host="catherine"] {left:51%;top:31%;width:15%;height:63%}
-.court-hotspot[data-host="danielle"] {left:64%;top:31%;width:19%;height:65%}
+.court-hotspot[data-host="lilly"] {left:64%;top:31%;width:19%;height:65%}
 .court-hotspot[data-host="maya"] {left:82.5%;top:28%;width:17%;height:70%}
 @media (max-width:700px){
  .court-panorama-scroll {
@@ -98,4 +98,104 @@
 }
 @media(prefers-reduced-motion:reduce) {
  .court-hotspot::before,.court-hotspot span {transition:none}
+}
+
+
+/* Six-part discussion based on the authors' explicit transitions in Team Build 2. */
+.court-argument-trail {
+  margin: .75rem auto 1rem; width:min(92%, 80rem); color:#f6e5bf;
+}
+.court-trail-heading {
+  margin:0 0 .4rem; text-align:center;
+  font:700 .72rem/1.4 system-ui,sans-serif; letter-spacing:.14em;
+  color:#e4c58a;
+}
+.court-trail-heading span { color:#eedfc0; font-weight:400; letter-spacing:.04em; }
+.court-argument-trail ol {
+  list-style:none;display:flex;justify-content:center;flex-wrap:wrap;
+  gap:.45rem;margin:0;padding:0;
+}
+.court-argument-trail li {display:block}
+.court-argument-trail button {
+  display:flex;align-items:center;gap:.45rem;min-height:2.4rem;
+  padding:.42rem .7rem;border:1px solid rgba(225,191,123,.64);
+  color:#fff3db;background:rgba(35,18,24,.86);
+  font:600 .79rem/1.15 system-ui,sans-serif;
+  cursor:pointer;transition:background .18s ease,border-color .18s ease;
+}
+.court-argument-trail button small {color:#d5b679;font-size:.67rem}
+.court-argument-trail button em {font:italic .81rem Georgia,serif;color:#e4ceb0}
+.court-argument-trail button:hover,
+.court-argument-trail button:focus-visible,
+.court-argument-trail button[aria-current] {
+  border-color:#f8da9f;background:#673e43;
+}
+.court-argument-trail button:focus-visible {outline:2px solid #ffe4a3;outline-offset:2px}
+.court-conversation {
+  margin:1rem 0 1.25rem;padding:1rem 1.2rem;
+  border-left:3px solid #b78949;
+  background:linear-gradient(110deg,#f7ebd1,#fff9eb);
+}
+.court-conversation-heading {
+  display:flex;justify-content:space-between;gap:1rem;
+  color:#775126;font:700 .66rem system-ui,sans-serif;letter-spacing:.11em;
+  text-transform:uppercase;
+}
+.court-conversation-lead {font:italic 1.05rem/1.4 Georgia,serif;color:#55412b}
+.story-dialog .court-conversation h3 {
+  margin:.4rem 0 .6rem;color:#3c2425;
+  font:600 clamp(1.17rem,2.2vw,1.45rem)/1.34 Georgia,serif;
+}
+.court-conversation [data-court-insight] {font-size:.95rem;line-height:1.55}
+.court-conversation [hidden] {display:none!important}
+.court-conversation-source {margin:.45rem 0;color:#76634b;font:italic .73rem/1.45 system-ui,sans-serif}
+.court-conversation-actions {display:flex;flex-wrap:wrap;gap:.5rem}
+.story-dialog .court-conversation-actions button {
+  margin:0;min-height:2.45rem;
+  padding:.5rem .75rem;border:1px solid #754c3c;
+  background:#5a303a;color:#fff7e8;font:600 .8rem system-ui,sans-serif;
+}
+.story-dialog .court-conversation-actions button:last-child {
+  background:transparent;color:#482a20;
+}
+.story-dialog .court-conversation-actions button:hover {filter:brightness(1.13)}
+@media(max-width:780px) {
+ .court-trail-heading span {display:block}
+ .court-argument-trail button {padding:.38rem .52rem}
+ .court-argument-trail button em {display:none}
+ .court-conversation {padding:.75rem .9rem}
+}
+@media(prefers-reduced-motion:reduce) {
+ .court-argument-trail button {transition:none}
+}
+
+/* Do not crop the guided tour on shorter or narrower displays. */
+.court-hosts-page {overflow-y:auto}
+.court-hosts-page .story {
+  height:auto;min-height:100svh;overflow:visible;
+  justify-content:flex-start;
+  padding-top:clamp(5.2rem,10vh,6.4rem);
+}
+.court-hosts-page .hosts-stage {margin:0 auto}
+.court-hosts-page .story-arrow {position:fixed;top:50%;bottom:auto}
+@media(max-width:700px) {
+  .court-hosts-page .story {
+    padding-top:8.9rem;padding-bottom:5rem;
+  }
+  .court-hosts-page .story-arrow {position:fixed;top:auto;bottom:.5rem;}
+}
+
+
+/* Interaction polish: touch discoverability and a visible exit from the host dialog. */
+.host-profile-dialog .profile-close-visible {
+ position:sticky;top:.4rem;float:right;z-index:25;
+ display:grid;place-items:center;width:2.6rem;height:2.6rem;margin:0 0 .2rem .65rem;
+ border:1px solid #a57b44;border-radius:50%;background:#f8e9c7;color:#41262a;
+ font:1.6rem/1 system-ui,sans-serif;cursor:pointer;
+}
+.host-profile-dialog .profile-close-visible:hover {background:#eacb92}
+.host-profile-dialog .profile-close-visible:focus-visible {outline:3px solid #9b5a37;outline-offset:3px}
+@media (hover:none), (pointer:coarse) {
+ .court-hotspot span {opacity:1;bottom:4%;padding:.32rem .45rem;background:#281820e8}
+ .court-hotspot::before {width:12px;height:12px;opacity:1;box-shadow:0 0 0 3px #37212299,0 0 12px 5px #f2d49c99}
 }
