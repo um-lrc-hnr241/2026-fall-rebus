@@ -1370,3 +1370,11 @@ body.court-page {
 }
 
 
+
+
+/* Locally hosted Build 7 manuscript text inside the host archive. */
+.on-site-manuscript { max-width: 74ch; margin: 1rem auto; font: 1.06rem/1.85 Georgia, "Times New Roman", serif; color: #29221f; }
+.on-site-manuscript .essay-text p { margin: 0 0 1.5em; }
+.on-site-manuscript .essay-text h2 { margin: 1.8em 0 .7em; color: var(--wine); font: 600 clamp(1.7rem,3vw,2.2rem)/1.2 "Cormorant Garamond", Georgia, serif; }
+.on-site-manuscript .essay-text em { font-style: italic; }
+.on-site-manuscript .essay-text strong { font-weight: 700; }
