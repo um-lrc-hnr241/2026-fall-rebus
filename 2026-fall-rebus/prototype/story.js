@@ -14,10 +14,45 @@
     });
   });
 
+  // Progress belongs only to this browser tab. The journey works without storage.
+  const progressKey = "rebus-court-visited-v1";
+  const hostIds = ["danielle", "theadora", "maya", "lilly", "faizan", "catherine"];
+  let visited = new Set();
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(progressKey) || "[]");
+    if (Array.isArray(saved)) visited = new Set(saved.filter(id => hostIds.includes(id)));
+  } catch {}
+  function renderProgress() {
+    const count = document.querySelector("[data-court-progress]");
+    if (count) count.textContent = visited.size + " of 6 hosts visited";
+    document.querySelectorAll("[data-host], [data-trail-host]").forEach(button => {
+      button.dataset.visited = String(visited.has(button.dataset.host || button.dataset.trailHost));
+    });
+    const gardenCount = document.querySelector("[data-garden-visited]");
+    if (gardenCount) gardenCount.textContent = visited.size
+      ? "You visited " + visited.size + " of the six courtiers. The other perspectives remain available whenever you return."
+      : "You can explore this reflection now or return to meet the six courtiers.";
+  }
+  renderProgress();
+  const gardenReplies = {
+    release: "Leaving the court may remove its immediate pressures. But Lilly’s Build 7 asks whether the very idea of nature as freedom comes from our earlier separation from it. Why does the garden feel different?",
+    habit: "Faizan’s Build 7 examines how repeated restraint comes to feel like personality. The garden may change the setting without removing the court’s influence on the individual.",
+    question: "Catherine’s Build 7 explores the space between impulse and action. Recognizing a learned habit may let us reconsider a response, without proving that our choices are independent of society."
+  };
+  document.querySelectorAll("[data-garden-choice]").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll("[data-garden-choice]").forEach(other =>
+        other.setAttribute("aria-pressed", String(other === button)));
+      document.querySelector("[data-garden-response]").textContent = gardenReplies[button.dataset.gardenChoice];
+    });
+  });
+
   const dialog = document.querySelector(".story-dialog");
   if (!dialog) return;
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
+    const bounds = dialog.getBoundingClientRect();
+    if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
   });
   const profiles = {
     theadora: { name: "Theadora", major: "Chemistry", role: "Team moderator", quote: "“See, now that's why I never learned to read” — Lawrence", build: "../../builds/build-7/theadora.html", journal: "https://docs.google.com/document/d/1iKgw9mtrwHA9p2k4oGt4eKFx571m5s0biTG6TsViSkw/edit?usp=sharing" },
@@ -36,6 +71,7 @@
   const source = dialog.querySelector("[data-profile-source]");
   const archiveLink = dialog.querySelector("[data-profile-archive]");
   let activeProfile;
+  let opener;
   let readingToken = 0;
   function showWriting(kind) {
     if (!activeProfile) return;
@@ -97,14 +133,30 @@
   journalButton.addEventListener("click", () => showWriting("journal"));
   document.querySelectorAll("[data-host]").forEach((button) => {
     button.addEventListener("click", () => {
-      activeProfile = profiles[button.dataset.host];
+      const id = button.dataset.host;
+      activeProfile = profiles[id];
       if (!activeProfile) return;
       name.textContent = activeProfile.name;
       archiveLink.href = "../../people.html#" + button.dataset.host;
       details.textContent = `Majoring in ${activeProfile.major}, class of 2030 · ${activeProfile.role}`;
       quote.textContent = activeProfile.quote;
       showWriting("build");
-      dialog.showModal();
+      visited.add(id);
+      try { sessionStorage.setItem(progressKey, JSON.stringify([...visited])); } catch {}
+      renderProgress();
+      if (!dialog.open) {
+        opener = document.activeElement;
+        dialog.showModal();
+      }
+      dialog.scrollTop = 0;
+      name.focus({ preventScroll: true });
     });
+  });
+  dialog.addEventListener("close", () => {
+    readingToken++;
+    documentBox.replaceChildren();
+    if (opener instanceof HTMLElement && opener !== document.body && opener.isConnected) {
+      opener.focus({ preventScroll: true });
+    }
   });
 })();

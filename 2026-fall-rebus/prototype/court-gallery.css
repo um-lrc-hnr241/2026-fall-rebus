@@ -214,3 +214,44 @@
   font:600 clamp(1.45rem,3vw,2rem)/1.2 Georgia,serif; color:#5c2935; margin:1.6em 0 .6em;
 }
 .host-profile-dialog .profile-manuscript .essay-text em { font-style:italic; }
+
+/* Final artwork: compact markers are aligned to the six actual figures' faces.
+   No mismatched alternative panorama is used. The portrait directory is always available. */
+.story-page .court-tableau { width:min(100%,118svh); aspect-ratio:1670 / 941; }
+.story-page .court-hotspot {
+  top:var(--y); left:var(--x); width:clamp(2.75rem,5vw,4rem); height:clamp(2.75rem,5vw,4rem);
+  transform:translate(-50%,-50%); border-radius:50%;
+  border:1px solid #f4d28b; background:#24191b55; box-shadow:0 0 0 2px #35231977;
+}
+.story-page .court-hotspot::before { top:50%; transform:translate(-50%,-50%); opacity:1; width:9px; height:9px; }
+.story-page .court-hotspot:hover::before,.story-page .court-hotspot:focus-visible::before { transform:translate(-50%,-50%) scale(1.4); }
+.story-page .court-hotspot::after { border-radius:50%; }
+.story-page .court-hotspot span { top:auto; bottom:calc(100% + .35rem); opacity:1; font-size:.85rem; }
+.story-page .court-hotspot[data-host="danielle"] { --x:10%; --y:55%; }
+.story-page .court-hotspot[data-host="faizan"] { --x:20.4%; --y:37%; }
+.story-page .court-hotspot[data-host="theadora"] { --x:35.6%; --y:37%; }
+.story-page .court-hotspot[data-host="catherine"] { --x:56.4%; --y:41%; }
+.story-page .court-hotspot[data-host="lilly"] { --x:68%; --y:43%; }
+.story-page .court-hotspot[data-host="maya"] { --x:89%; --y:38%; }
+.story-page .court-hotspot[data-visited="true"] { border:2px solid #efcf83; }
+.story-page .court-hotspot[data-visited="true"] span::after { content:" ✓"; }
+.story-page .hosts-stage.art-ready .host-grid { display:none; }
+.story-page .court-progress { color:#efd49d; font:600 .8rem/1.4 system-ui,sans-serif; text-align:center; margin:.25rem 0; }
+.story-page .court-argument-trail button[data-visited="true"] small::after { content:" ✓"; }
+.story-page .host-profile-dialog .featured-courtier { align-items:center; }
+.story-page .host-profile-dialog .profile-heading h2 { scroll-margin-top:3rem; }
+.story-page .host-profile-dialog [data-court-expand][aria-expanded="true"] { background:#e9d5b1; color:#482a20; }
+.story-page .host-profile-dialog .garden-dialog-link { min-height:2.45rem; margin:0; padding:.5rem .75rem; font-size:.8rem; background:#294638; border-color:#294638; }
+.story-page .host-profile-dialog .profile-close-visible { min-height:2.75rem; padding:0; }
+.story-page .host-profile-dialog .profile-actions button[aria-pressed="false"] { background:transparent; color:#481b28; }
+.story-page .profile-source { text-align:left; }
+@media (max-width:700px) {
+  .story-page .court-tableau { width:890px; min-width:890px; }
+  .story-page .court-gallery-tools { display:flex; }
+  .story-page .court-hotspot { width:2.8rem; height:2.8rem; }
+  .story-page .host-profile-dialog .featured-courtier { display:block; float:left; width:4.5rem; margin:0 .75rem .6rem 0; }
+  .story-page .featured-courtier img { width:100%; max-height:7rem; object-fit:contain; }
+  .story-page .profile-heading { display:block; }
+  .story-page .profile-actions { margin-top:.5rem; }
+  .story-page .court-conversation { clear:both; }
+}

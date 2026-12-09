@@ -1,4 +1,4 @@
-/* Six conversations grounded in Team Rebus Build 2, with specific details from accessible Build 3 texts.
+/* Six conversations grounded in Team Rebus Build 2 and the published Build 7 manuscripts.
    This is interpretive exhibit dialogue, not verbatim quotation or a claim of speaker-authored words. */
 (() => {
   const order = ["danielle", "theadora", "maya", "lilly", "faizan", "catherine"];
@@ -7,43 +7,43 @@
       title: "The Relational Self",
       lead: "The self does not begin as an isolated thing.",
       question: "If your closest relationships changed tonight, would you still be the same person?",
-      reply: "In her Build 3, Danielle examines Elias's image of the person as a vector of relationships. Our sense of continuity may come from how we reinterpret those changing ties, rather than from an unchanging inner core.",
-      source: "Build 3 and Team Build 2"
+      reply: "Danielle’s Build 7 examines Elias’s vector of relationships and compares the self to a knot formed by the crossing of rope. The relationships are not possessions of an already finished self; they constitute it. What might a changing set of relations make conscious?",
+      source: "Build 7 · Team Build 2"
     },
     theadora: {
       title: "The Inner World",
       lead: "Distance from others may help produce the feeling of being 'me.'",
       question: "Could the very restraints that separate you from others create your private inner world?",
-      reply: "Theadora's Build 3 connects Elias's courtly masks and social distance to phenomenality: the feeling that one's experiences belong to a distinct 'me.' The private self may arise through social relations, not apart from them.",
-      source: "Build 3 and Team Build 2"
+      reply: "Theadora’s Build 7 examines how ingrained self-control feels like an actual wall between the individual and the world. She connects that apparent separation to doubts about reality and Descartes’s certainty of thought. Could the feeling of a private world be a social achievement?",
+      source: "Build 7 · Team Build 2"
     },
     maya: {
       title: "The Safe Thrill",
       lead: "Even our moments of escape have rules.",
       question: "If the court offered you a thrilling game with no real danger, would you call it freedom?",
-      reply: "Maya's Build 3 reads Elias's 'mimetic' leisure emotions as socially created experiences. Games and Westworld's park can feel liberating precisely because their rules make powerful feelings safer to explore. Felt freedom is not the same as having no constraints.",
-      source: "Build 3 and Team Build 2"
+      reply: "Maya’s Build 7 considers boxing and roller coasters: thrills made possible by rules, referees, tracks, and harnesses. Leisure may relocate constraint rather than abolish it. Does feeling free require a structure that makes the experience possible?",
+      source: "Build 7 · Team Build 2"
     },
     lilly: {
       title: "The Fashioned Self",
       lead: "A practiced mask may no longer be removable.",
       question: "When you have performed a role for years, which part is the mask and which part is you?",
-      reply: "Lilly's Build 3 explores reflexivity: noticing ourselves suppressing a reaction. Elias's mask becoming part of the face complicates the idea of a true self hidden beneath conformity. Becoming aware of restraint also does not guarantee knowing where it came from.",
-      source: "Build 3 and Team Build 2"
+      reply: "Lilly’s earlier writing considers reflexivity and identity; in Build 7, she explores how separation from nature helps people recognize it as a symbol of freedom. Both invite us to ask whether distance changes what we can notice about ourselves and our world.",
+      source: "Build 7 · Team Build 2"
     },
     faizan: {
       title: "The Programmed Self",
       lead: "Our biographies, too, are made through other people.",
       question: "Bernard discovers that his identity was made for him. Is that enough to make his self unreal?",
-      reply: "The team's Build 2 places the hosts alongside human lives shaped by family, culture, and social expectation. If both humans and hosts develop through outside forces, external origins alone cannot tell us whether their experience of self is genuine.",
-      source: "Team Build 2 · Faizan's section"
+      reply: "Faizan’s Build 7 follows the mask and armor: a courtier filters expressions to survive, until that restraint feels like personality. If learned filters shape even what a person feels and notices, the distinction between an authentic self and a socially shaped one becomes difficult to draw.",
+      source: "Build 7 · Faizan’s writing"
     },
     catherine: {
       title: "The Deliberating Self",
       lead: "Reflection may be both learned and powerful.",
       question: "If the court taught you to restrain your impulses, can your resulting choices still be your own?",
-      reply: "In the team's Build 2, repeated social pressures make reflection intervene 'more or less automatically' between impulse and action. A host's growing awareness can resemble resistance to a loop, yet even that power to resist may depend on the forces that first shaped the self.",
-      source: "Team Build 2 · Catherine's section"
+      reply: "Catherine’s Build 7 takes seriously Elias’s qualification that reflection intervenes more or less automatically between impulse and action. The pause can permit a different response, yet it is itself learned through repeated social pressure. Can a socially formed capacity for reflection still make a choice meaningful?",
+      source: "Build 7 · Catherine’s writing"
     }
   };
 
@@ -58,6 +58,7 @@
   const expand = dialog.querySelector("[data-court-expand]");
   const next = dialog.querySelector("[data-court-next]");
   const stage = document.querySelector(".hosts-stage");
+  const gardens = dialog.querySelector("[data-court-gardens]");
   let selectedId = order[0];
 
   function selectHost(id) {
@@ -72,10 +73,13 @@
     insight.textContent = host.reply;
     insight.hidden = true;
     expand.hidden = false;
+    expand.setAttribute("aria-expanded", "false");
     expand.textContent = "Hear the reasoning";
     citation.textContent = "Inspired by " + host.source + " · Interpretive dialogue, not a direct quotation";
     const nextId = order[(order.indexOf(id) + 1) % order.length];
-    next.textContent = (nextId === order[0] ? "Return to " : "Next: ") +
+    next.hidden = nextId === order[0];
+    if (gardens) gardens.hidden = nextId !== order[0];
+    next.textContent = "Next: " +
       ({ danielle: "Danielle", theadora: "Theadora", maya: "Maya",
         lilly: "Lilly", faizan: "Faizan", catherine: "Catherine" })[nextId];
   }
@@ -84,13 +88,14 @@
     button.addEventListener("click", () => selectHost(button.dataset.host));
   });
   expand?.addEventListener("click", () => {
-    insight.hidden = false;
-    expand.hidden = true;
+    const opening = insight.hidden;
+    insight.hidden = !opening;
+    expand.setAttribute("aria-expanded", String(opening));
+    expand.textContent = opening ? "Hide the reasoning" : "Hear the reasoning";
   });
   next?.addEventListener("click", () => {
     const nextId = order[(order.indexOf(selectedId) + 1) % order.length];
-    dialog.close();
-    // The existing host button opens the original profile and document links.
+    // Keeping the dialog open avoids focus loss and stale close events.
     const target = stage.querySelector('.host-card[data-host="' + nextId + '"]');
     if (target) target.click();
     if (name) name.focus?.();
@@ -125,7 +130,7 @@
     const id=window.location.hash.slice(1).toLowerCase();
     if(!Object.prototype.hasOwnProperty.call(voices,id)) return;
     const target=stage.querySelector('.host-card[data-host="' + id + '"]');
-    if(target && !dialog.open) target.click();
+    if(target) target.click();
   }
   const dismiss=dialog.querySelector("[data-close-profile]");
   dismiss?.addEventListener("click",()=>dialog.close());
