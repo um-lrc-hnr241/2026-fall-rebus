@@ -58,7 +58,7 @@
     theadora: { name: "Theadora", major: "Chemistry", role: "Team moderator", quote: "“See, now that's why I never learned to read” — Lawrence", build: "../../builds/build-7/theadora.html", journal: "../../journals/theadora.html" },
     faizan: { name: "Faizan", major: "Biopsychology, Cognitive, Neuroscience", role: "Team spokesperson", quote: "“Evolution forged the entirety of sentient life on this planet using only one tool, the mistake.” — Dr. Robert Ford", build: "../../builds/build-7/faizan.html", journal: "../../journals/faizan.html" },
     lilly: { name: "Lilly", major: "Neuroscience", role: "Team devil’s advocate", quote: "“67”", build: "../../builds/build-7/lilly.html", journal: "../../journals/lilly.html" },
-    catherine: { name: "Cate", major: "Political Science", role: "Team designer", quote: "", build: "../../builds/build-7/catherine.html", journal: "../../journals/catherine.html" },
+    catherine: { name: "Cate", major: "Political Science", role: "Team designer", quote: "“Well, if you can’t tell, does it matter?” — Angela", build: "../../builds/build-7/catherine.html", journal: "../../journals/catherine.html" },
     danielle: { name: "Danielle", major: "Biology, Health & Society", role: "Team checker", quote: "“Some people choose to see the ugliness in this world. The disarray. I choose to see the beauty.” — Dolores, Westworld", build: "../../builds/build-7/danielle.html", journal: "../../journals/danielle.html" },
     maya: { name: "Maya", major: "Economics", role: "Team recorder", quote: "“It doesn’t look like anything to me.” — Bernard", build: "../../builds/build-7/maya.html", journal: "../../journals/maya.html" }
   };
@@ -102,7 +102,12 @@
         const parsed = new DOMParser().parseFromString(markup, "text/html");
         const article = parsed.querySelector("article.essay-text");
         if (!article) throw new Error("Manuscript body missing");
-        reader.replaceChildren(article.cloneNode(true));
+        const manuscript = article.cloneNode(true);
+        const manuscriptURL = new URL(url, document.baseURI);
+        manuscript.querySelectorAll("img[src]").forEach(img => {
+          img.src = new URL(img.getAttribute("src"), manuscriptURL).href;
+        });
+        reader.replaceChildren(manuscript);
       }).catch(() => {
         if (token === readingToken) reader.textContent =
           "The reading could not load in this panel. Use the full-page link below.";
