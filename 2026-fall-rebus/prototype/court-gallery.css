@@ -26,7 +26,7 @@
 .court-gallery-caption {margin:.55rem 0 0;text-align:center;color:#f5e4c5;font:500 .72rem/1.4 system-ui,sans-serif;letter-spacing:.045em;}
 .host-profile-dialog {position:relative;}
 @media(min-width:850px) {
- .host-profile-dialog {padding-left:clamp(14rem,25vw,23rem);}
+ .host-profile-dialog {padding-left:calc(clamp(12rem,24vw,21rem) + 2.25rem);}
  .host-profile-dialog .featured-courtier {display:flex;position:absolute;left:1rem;top:1rem;bottom:1rem;width:clamp(12rem,24vw,21rem);align-items:end;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 35%,#d8b889,#714952 65%,#39232b);border:1px solid #b99a61;}
  .featured-courtier img {display:block;max-width:96%;max-height:96%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 12px 14px #0006);}
 }
