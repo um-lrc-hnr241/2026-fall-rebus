@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('../../native-reading.css');
 :root{--paper:#f7f2e6;--light:#fffaf1;--ink:#29221f;--wine:#5c2935;--gold:#98753c;--line:#d3c5ac}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.78 Inter,system-ui,sans-serif}
 a{color:var(--wine);text-underline-offset:.18em}a:focus-visible,button:focus-visible{outline:3px solid #a45f59;outline-offset:4px}

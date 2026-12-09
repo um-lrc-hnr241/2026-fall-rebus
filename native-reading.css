@@ -22,3 +22,8 @@
   .native-reading { font-size: 1rem; line-height: 1.7; }
   .native-bibliography p { padding-inline-start: 1em; text-indent: -1em; }
 }
+
+/* Shared manuscript artwork, kept within the reading column in every reader. */
+.essay-text .essay-artwork { width: min(100%, 34rem); margin: 2rem auto 0; padding-top: 1.2rem; border-top: 1px solid #b9a78d; }
+.essay-text .essay-artwork img { display: block; width: 100%; height: auto; max-width: 100%; border: 1px solid #b9a78d; object-fit: contain; }
+.essay-text .essay-artwork figcaption { text-align: center; font: 400 .75rem/1.5 system-ui, sans-serif; opacity: .85; margin-top: .6rem; }

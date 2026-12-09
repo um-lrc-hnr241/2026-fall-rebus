@@ -82,7 +82,7 @@ const hosts = [
 const hostDetails = {
   faizan: { year: "2030", role: "Team spokesperson", quote: "“Evolution forged the entirety of sentient life on this planet using only one tool, the mistake.” — Dr. Robert Ford" },
   theadora: { year: "2030", role: "Team moderator", quote: "“See, now that's why I never learned to read” — Lawrence" },
-  catherine: { year: "2030", role: "Team designer", quote: "" },
+  catherine: { year: "2030", role: "Team designer", quote: "“Well, if you can’t tell, does it matter?” — Angela" },
   danielle: { year: "2030", role: "Team checker", quote: "“Some people choose to see the ugliness in this world. The disarray. I choose to see the beauty.” — Dolores, Westworld" },
   maya: { year: "2030", role: "Team recorder", quote: "" },
   lilly: { year: "2030", role: "Team devil’s advocate", quote: "“67”" }
@@ -175,7 +175,12 @@ hosts.forEach((host, hostIndex) => {
         const page = new DOMParser().parseFromString(markup, "text/html");
         const essay = page.querySelector("article.essay-text");
         if (!essay) throw new Error("Manuscript content missing");
-        reading.replaceChildren(essay.cloneNode(true));
+        const manuscript = essay.cloneNode(true);
+        const manuscriptURL = new URL(writing.file, document.baseURI);
+        manuscript.querySelectorAll("img[src]").forEach(img => {
+          img.src = new URL(img.getAttribute("src"), manuscriptURL).href;
+        });
+        reading.replaceChildren(manuscript);
       }).catch(() => {
         reading.textContent = "This reading couldn’t load here. Use the full-page link above.";
       });
