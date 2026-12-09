@@ -1,0 +1,24 @@
+/* Native reading typography shared by the court and team archives. */
+.native-reading {
+  width: min(100%, 72ch);
+  margin: 1.25rem auto 0;
+  color: inherit;
+  font: 1.06rem/1.8 Georgia, "Times New Roman", serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.native-reading p { margin: 0 0 1.2em; }
+.native-reading p:last-child { margin-bottom: 0; }
+.native-reading .native-byline {
+  margin-bottom: 1.65rem;
+  text-align: center;
+  font: 600 .8rem/1.4 system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.native-bibliography { max-width: 75ch; font-size: 1rem; }
+.native-bibliography p { padding-inline-start: 1.5em; text-indent: -1.5em; }
+@media (max-width: 600px) {
+  .native-reading { font-size: 1rem; line-height: 1.7; }
+  .native-bibliography p { padding-inline-start: 1em; text-indent: -1em; }
+}
