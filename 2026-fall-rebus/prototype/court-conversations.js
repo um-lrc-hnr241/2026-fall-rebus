@@ -42,8 +42,8 @@
       title: "The Deliberating Self",
       lead: "Reflection may be both learned and powerful.",
       question: "If the court taught you to restrain your impulses, can your resulting choices still be your own?",
-      reply: "Catherine’s Build 7 takes seriously Elias’s qualification that reflection intervenes more or less automatically between impulse and action. The pause can permit a different response, yet it is itself learned through repeated social pressure. Can a socially formed capacity for reflection still make a choice meaningful?",
-      source: "Build 7 · Catherine’s writing"
+      reply: "Cate’s Build 7 takes seriously Elias’s qualification that reflection intervenes more or less automatically between impulse and action. The pause can permit a different response, yet it is itself learned through repeated social pressure. Can a socially formed capacity for reflection still make a choice meaningful?",
+      source: "Build 7 · Cate’s writing"
     }
   };
 
@@ -81,7 +81,7 @@
     if (gardens) gardens.hidden = nextId !== order[0];
     next.textContent = "Next: " +
       ({ danielle: "Danielle", theadora: "Theadora", maya: "Maya",
-        lilly: "Lilly", faizan: "Faizan", catherine: "Catherine" })[nextId];
+        lilly: "Lilly", faizan: "Faizan", catherine: "Cate" })[nextId];
   }
 
   document.querySelectorAll("[data-host]").forEach(button => {

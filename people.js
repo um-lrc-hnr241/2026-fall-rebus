@@ -27,7 +27,7 @@ const hosts = [
   },
   {
     id: "catherine",
-    name: "Catherine",
+    name: "Cate",
     major: "Political Science",
     journal: "journals/catherine.html",
     builds: {

@@ -37,7 +37,7 @@
   const gardenReplies = {
     release: "Leaving the court may remove its immediate pressures. But Lilly’s Build 7 asks whether the very idea of nature as freedom comes from our earlier separation from it. Why does the garden feel different?",
     habit: "Faizan’s Build 7 examines how repeated restraint comes to feel like personality. The garden may change the setting without removing the court’s influence on the individual.",
-    question: "Catherine’s Build 7 explores the space between impulse and action. Recognizing a learned habit may let us reconsider a response, without proving that our choices are independent of society."
+    question: "Cate’s Build 7 explores the space between impulse and action. Recognizing a learned habit may let us reconsider a response, without proving that our choices are independent of society."
   };
   document.querySelectorAll("[data-garden-choice]").forEach(button => {
     button.addEventListener("click", () => {
@@ -58,7 +58,7 @@
     theadora: { name: "Theadora", major: "Chemistry", role: "Team moderator", quote: "“See, now that's why I never learned to read” — Lawrence", build: "../../builds/build-7/theadora.html", journal: "../../journals/theadora.html" },
     faizan: { name: "Faizan", major: "Biopsychology, Cognitive, Neuroscience", role: "Team spokesperson", quote: "“Evolution forged the entirety of sentient life on this planet using only one tool, the mistake.” — Dr. Robert Ford", build: "../../builds/build-7/faizan.html", journal: "../../journals/faizan.html" },
     lilly: { name: "Lilly", major: "Neuroscience", role: "Team devil’s advocate", quote: "“67”", build: "../../builds/build-7/lilly.html", journal: "../../journals/lilly.html" },
-    catherine: { name: "Catherine", major: "Political Science", role: "Team designer", quote: "", build: "../../builds/build-7/catherine.html", journal: "../../journals/catherine.html" },
+    catherine: { name: "Cate", major: "Political Science", role: "Team designer", quote: "", build: "../../builds/build-7/catherine.html", journal: "../../journals/catherine.html" },
     danielle: { name: "Danielle", major: "Biology, Health & Society", role: "Team checker", quote: "“Some people choose to see the ugliness in this world. The disarray. I choose to see the beauty.” — Dolores, Westworld", build: "../../builds/build-7/danielle.html", journal: "../../journals/danielle.html" },
     maya: { name: "Maya", major: "Economics", role: "Team recorder", quote: "“It doesn’t look like anything to me.” — Bernard", build: "../../builds/build-7/maya.html", journal: "../../journals/maya.html" }
   };

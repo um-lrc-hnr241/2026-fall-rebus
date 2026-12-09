@@ -16,7 +16,7 @@
       builds: "people.html#theadora", journal: "journals/theadora.html"
     },
     catherine: {
-      name: "Catherine",
+      name: "Cate",
       topic: "Self-constraint, deliberation, and choosing between responses",
       speech: "This conversation prompt invites reflection on self-constraint, deliberation, and the possibility of choosing between different responses. It is a thematic prompt, not a quotation.",
       builds: "people.html#catherine", journal: "journals/catherine.html"
