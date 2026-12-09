@@ -5,10 +5,10 @@ const hosts = [
     major: "Biopsychology, Cognitive, Neuroscience",
     journal: "journals/faizan.html",
     builds: {
-      1: "https://docs.google.com/document/d/1KMPjgsYvlXfVRvA-4NdSzt8ePjQ5O3AmnYBRDT0Aujc/edit?tab=t.0",
-      3: "https://docs.google.com/document/d/1UyQ0GAiFHYjhmSYvwML6Ns7B9rhk8WIbKt15JggvLWg/edit?tab=t.0",
-      4: "https://docs.google.com/document/d/1D7v36A1imEf9Ai6xAk8AyzsH7LxTJ_RXNYbXZUGcJ6Q/edit?tab=t.0",
-      5: "https://docs.google.com/document/d/1ngfUIuj0_3xTJlaN9BeUuewwcrp4eDsW7whYupvkqVQ/edit?tab=t.z32hnyhbhiux",
+      1: "builds/build-1/faizan.html",
+      3: "builds/build-3/faizan.html",
+      4: "builds/build-4/faizan.html",
+      5: "builds/build-5/faizan.html",
       7: "builds/build-7/faizan.html"
     }
   },
@@ -163,8 +163,8 @@ hosts.forEach((host, hostIndex) => {
     if (writingIndex !== 0) panel.hidden = true;
     const panelTitle = make("h3", "", writing.label);
     panel.append(panelTitle);
-    if ((writing.key === "build-7" || writing.key === "journal") && writing.file) {
-      // The final manuscript and personal journals use the same on-site reader.
+    if (writing.file && !/^https?:\/\//i.test(writing.file)) {
+      // All native writing pages use the same on-site reader.
       const reading = make("div", "on-site-manuscript");
       reading.textContent = "Opening the reading…";
       panel.append(reading);
@@ -251,7 +251,7 @@ function selectWriting(selected, tabNav, display) {
     const local = !selected.dataset.sourceUrl.startsWith("https://");
     const isJournal = selected.dataset.sourceUrl.startsWith("journals/");
     const sourceLink = make("a", "", local
-      ? (isJournal ? "Open the personal journal page ↗" : "Read the complete Build 7 on this website ↗")
+      ? (isJournal ? "Open the personal journal page ↗" : `Read the complete ${selected.textContent} on this website ↗`)
       : "Open original document ↗");
     sourceLink.href = selected.dataset.sourceUrl;
     if (!local) {
