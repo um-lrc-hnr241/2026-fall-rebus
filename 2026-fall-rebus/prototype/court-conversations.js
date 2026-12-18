@@ -14,8 +14,8 @@
       title: "The Inner World",
       lead: "Distance from others may help produce the feeling of being 'me.'",
       question: "Could the very restraints that separate you from others create your private inner world?",
-      reply: "Theadora’s Build 7 examines how ingrained self-control feels like an actual wall between the individual and the world. She connects that apparent separation to doubts about reality and Descartes’s certainty of thought. Could the feeling of a private world be a social achievement?",
-      source: "Build 7 · Team Build 2"
+      reply: "Theadora’s writing examines how ingrained self-control feels like an actual wall between the individual and the world. She connects that apparent separation to doubts about reality and Descartes’s certainty of thought. Could the feeling of a private world be a social achievement?",
+      source: "Theadora’s writing · Team Build 2"
     },
     maya: {
       title: "The Safe Thrill",
