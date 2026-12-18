@@ -23,7 +23,7 @@ const hosts = [
       3: "https://docs.google.com/document/d/1BrXzzSilIu_xqdHavnrsRYexZjdxD0jObvgDby0Lc5Y/edit?usp=sharing",
       4: "https://docs.google.com/document/d/1dPM8wvqAMi3OWE_xnhf4MsRXi1qioZwwwiEub2jxEXg/edit?usp=sharing",
       5: "https://docs.google.com/document/d/1tWon0lkCHi3dVEFFladzLJ9e9LutvH9kKa2gtLjrY3c/edit?usp=sharing",
-      7: "builds/build-7/theadora.html"
+      8: "https://docs.google.com/document/d/1wUVgQZsAX47-jJ3W52s4t4QkfjGpgIKs1pkmNE9YwS4/edit?usp=sharing"
     }
   },
   {
