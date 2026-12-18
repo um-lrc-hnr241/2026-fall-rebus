@@ -9,7 +9,8 @@ const hosts = [
       3: "builds/build-3/faizan.html",
       4: "builds/build-4/faizan.html",
       5: "builds/build-5/faizan.html",
-      7: "builds/build-7/faizan.html"
+      7: "https://docs.google.com/document/d/1oEBHkQ8UfEckarDOBcgPNBZnd3GUXyzHcbHx8my1ye0/edit?usp=sharing",
+      8: "https://docs.google.com/document/d/11im7IppBjBdGXX98ISB03n1pQsUrwOEcxSQgDRnW74o/edit?usp=sharing"
     }
   },
   {
