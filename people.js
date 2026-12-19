@@ -36,7 +36,7 @@ const hosts = [
       3: "https://docs.google.com/document/d/10U-7LWjd1ln4YGXNGvC3z61W3Sy8MgpM4_HC36h4cbI/edit?tab=t.0",
       4: "https://docs.google.com/document/d/1MYjzNuQooHac7HT3arEgguhk6cJpslrgdLaqhtSmapY/edit?tab=t.0",
       5: "https://docs.google.com/document/d/1AdnxgzNE5WlvDndQpyjeh_A2Xv8bR5Dhx1Vw8MuaUII/edit?tab=t.0",
-      7: "builds/build-7/catherine.html"
+      8: "builds/build-7/catherine.html"
     }
   },
   {

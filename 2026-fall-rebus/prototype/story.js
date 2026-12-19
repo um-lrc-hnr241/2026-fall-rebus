@@ -88,10 +88,10 @@
       // Manuscripts are hosted on this very website, not in an embedded Google Doc.
       const reader = document.createElement("div");
       reader.className = "profile-manuscript";
-      reader.textContent = isJournal ? "Opening the personal journal…" : "Opening the complete Build 7 text…";
+      reader.textContent = isJournal ? "Opening the personal journal…" : (activeProfile.name === "Cate" ? "Opening the complete Build 8 essay…" : "Opening the complete Build 7 text…");
       documentBox.append(reader);
       source.href = url;
-      source.textContent = isJournal ? "Open the personal journal page ↗" : "Read this full Build 7 as a standalone page ↗";
+      source.textContent = isJournal ? "Open the personal journal page ↗" : (activeProfile.name === "Cate" ? "Read this full Build 8 as a standalone page ↗" : "Read this full Build 7 as a standalone page ↗");
       source.removeAttribute("target");
       source.removeAttribute("rel");
       fetch(url).then((response) => {
