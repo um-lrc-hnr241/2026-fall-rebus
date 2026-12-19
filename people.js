@@ -63,7 +63,7 @@ const hosts = [
       3: "https://docs.google.com/document/d/1SKxrzOAY4lKHbc3bUef1Ij1o9AXpr0A7Rt12_uudrpo/edit?tab=t.0",
       4: "https://docs.google.com/document/d/1YVGJmkRtqnCxoUkPdjCO3S8YhUoUmHEyyHKLUhFEgI4/edit?tab=t.0",
       5: "https://docs.google.com/document/d/1J7KRlijpNXGWo4sgJlFLgTOGF5zv9ggqhLYJkv6WmLY/edit?tab=t.0",
-      7: "builds/build-7/maya.html"
+      7: "https://docs.google.com/document/d/13a2G9Whk61yvArFWstbnvDZN_laG3JZkAJlQhkf0ryc/edit?tab=t.0"
     }
   },
   {
