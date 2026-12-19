@@ -60,7 +60,7 @@
     lilly: { name: "Lilly", major: "Neuroscience", role: "Team devil’s advocate", quote: "“67”", build: "../../builds/build-7/lilly.html", journal: "../../journals/lilly.html" },
     catherine: { name: "Cate", major: "Political Science", role: "Team designer", quote: "“Well, if you can’t tell, does it matter?” — Angela", build: "../../builds/build-7/catherine.html", journal: "../../journals/catherine.html" },
     danielle: { name: "Danielle", major: "Biology, Health & Society", role: "Team checker", quote: "“Some people choose to see the ugliness in this world. The disarray. I choose to see the beauty.” — Dolores, Westworld", build: "../../builds/build-7/danielle.html", journal: "../../journals/danielle.html" },
-    maya: { name: "Maya", major: "Economics", role: "Team recorder", quote: "“It doesn’t look like anything to me.” — Bernard", build: "../../builds/build-7/maya.html", journal: "../../journals/maya.html" }
+    maya: { name: "Maya", major: "Economics", role: "Team recorder", quote: "“It doesn’t look like anything to me.” — Bernard", build: "https://docs.google.com/document/d/13a2G9Whk61yvArFWstbnvDZN_laG3JZkAJlQhkf0ryc/edit?tab=t.0", journal: "../../journals/maya.html" }
   };
   const name = dialog.querySelector("[data-profile-name]");
   const details = dialog.querySelector("[data-profile-details]");
