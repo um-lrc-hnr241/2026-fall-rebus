@@ -49,7 +49,8 @@ const hosts = [
       3: "https://docs.google.com/document/d/1IBLhhsbrpmWZyf2AbwcaQcLfyNi_x6Be0ziMO2cCDYs/edit?usp=sharing",
       4: "https://docs.google.com/document/d/1bC5ahBXRDwizaZND32xNU7S4AYnAeGEl3CHQp2Ls4Gs/edit?usp=sharing",
       5: "https://docs.google.com/document/d/1xQu1JRMr9cb4MMnrSFX-1ONo76Dt_1aYBn0mghbgr34/edit?usp=sharing",
-      7: "builds/build-7/danielle.html"
+      7: "builds/build-7/danielle.html",
+      8: "builds/build-8/danielle.html"
     }
   },
   {
